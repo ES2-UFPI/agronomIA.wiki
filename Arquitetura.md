@@ -1,4 +1,4 @@
-#  Arquitetura
+
 
 ## Padrão Arquitetural: MVC + Clean Architecture (por camadas)
 
