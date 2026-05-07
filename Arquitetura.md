@@ -4,7 +4,7 @@
 
 A arquitetura é organizada em camadas bem definidas, inspirada nos princípios de **Clean Architecture**, adaptada para o contexto mobile. Cada camada depende apenas das camadas abaixo dela, nunca ao contrário.
 
-![Diagrama de Camadas](./arch_diagram.png)
+<img width="1601" height="1153" alt="arch_diagram" src="https://github.com/user-attachments/assets/c3bdb6d2-f4ac-42cf-86c3-e91edec681f1" />
 
 | Camada | Componentes | Responsabilidade |
 |--------|-------------|-----------------|
@@ -40,6 +40,7 @@ A arquitetura é organizada em camadas bem definidas, inspirada nos princípios 
 
 ## Comunicação com Sistemas Externos
 
+
 | Sistema Externo | Finalidade |
 |-----------------|------------|
 | **API de IA (OpenAI / Gemini)** | Diagnóstico de pragas e patógenos |
@@ -51,3 +52,4 @@ A arquitetura é organizada em camadas bem definidas, inspirada nos princípios 
 ---
 
 *← [Home](./Home)*
+
