@@ -2,7 +2,7 @@
 
 > **Hub de conhecimento e conexão para o ecossistema agrícola.**
 
-O IAgroplant é um aplicativo mobile multiplataforma que conecta **agrônomos**, **produtores rurais**, **técnicos agrícolas** e **estudantes de agronomia**, permitindo troca de informações técnicas verificadas, diagnóstico auxiliado por IA e listagem de oportunidades de estágio e trabalho no campo.
+O AgronomIA é um aplicativo mobile multiplataforma que conecta **agrônomos**, **produtores rurais**, **técnicos agrícolas** e **estudantes de agronomia**, permitindo troca de informações técnicas verificadas, diagnóstico auxiliado por IA e listagem de oportunidades de estágio e trabalho no campo.
 
 ---
 
