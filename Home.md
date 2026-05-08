@@ -1,4 +1,4 @@
-# 🌱 IAgroplant
+# 🌱 AgronomIA
 
 > **Hub de conhecimento e conexão para o ecossistema agrícola.**
 
