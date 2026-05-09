@@ -265,12 +265,12 @@ classDiagram
     FeedView --> FeedViewModel
     FeedViewModel --> GetFeedUseCase
     GetFeedUseCase --> FeedRepository
-    PostFactory <|-- SimplePostFactory
-    PostFactory <|-- DiagnosticPostFactory
-    PostFactory <|-- OpportunityPostFactory
-    Post <|-- SimplePost
-    Post <|-- DiagnosticPost
-    Post <|-- OpportunityPost
+    SimplePostFactory --|> PostFactory
+    DiagnosticPostFactory --|> PostFactory
+    OpportunityPostFactory --|> PostFactory
+    SimplePost --|> Post
+    DiagnosticPost --|> Post
+    OpportunityPost --|> Post
     SimplePostFactory ..> SimplePost : cria
     DiagnosticPostFactory ..> DiagnosticPost : cria
     OpportunityPostFactory ..> OpportunityPost : cria
