@@ -29,7 +29,42 @@
 <h3>Padrão de Projeto: Observer</h3>
 <p>O módulo Auth utiliza o padrão <strong>Observer</strong> para propagar eventos de autenticação aos demais módulos do sistema. O <code>AuthService</code> atua como <strong>Subject</strong>: mantém uma lista de observadores registrados e os notifica sempre que o estado de sessão muda (login, logout, expiração de token).</p>
 <p>Isso elimina o acoplamento direto entre Auth e os módulos que dependem do estado de sessão — cada módulo implementa a interface <code>AuthObserver</code> e reage de forma independente ao evento recebido.</p>
-<p><img src="./auth_class_diagram.png" alt="Diagrama de Classes — Auth"></p>
+<h3>Diagrama de Classes</h3>
+<pre><code class="language-mermaid">classDiagram
+    class AuthService {
+        &lt;&lt;Subject&gt;&gt;
+        -observers: List~AuthObserver~
+        +login(email, password): User
+        +logout(): void
+        +subscribe(observer): void
+        +unsubscribe(observer): void
+        -notify(event): void
+    }
+    class AuthObserver {
+        &lt;&lt;interface&gt;&gt;
+        +onAuthStateChanged(event): void
+    }
+    class FeedModule {
+        +onAuthStateChanged(event): void
+    }
+    class NotificationModule {
+        +onAuthStateChanged(event): void
+    }
+    class ProfileModule {
+        +onAuthStateChanged(event): void
+    }
+    class FirebaseAuth {
+        +signIn(email, password): User
+        +signOut(): void
+        +oAuthGoogle(): User
+    }
+
+    AuthService --&gt; AuthObserver : notifica
+    AuthService --&gt; FirebaseAuth : delega autenticação
+    FeedModule ..|&gt; AuthObserver : implementa
+    NotificationModule ..|&gt; AuthObserver : implementa
+    ProfileModule ..|&gt; AuthObserver : implementa
+</code></pre>
 <h3>Diagrama de Sequência — Login</h3>
 <pre><code>Usuário → App (UI) → AuthController → AuthService → FirebaseAuth
                                                    ← Token JWT
@@ -60,13 +95,13 @@ Estudante | ✅ | ❌ | ❌ | ✅
 
 ## Índice
 
-- [[Auth](https://github.com/ES2-UFPI/agronomIA/wiki/_new#-m%C3%B3dulo-auth)](#-módulo-auth)
-- [[Feed](https://github.com/ES2-UFPI/agronomIA/wiki/_new#-m%C3%B3dulo-feed)](#-módulo-feed)
-- [[Chat](https://github.com/ES2-UFPI/agronomIA/wiki/_new#-m%C3%B3dulo-chat)](#-módulo-chat)
-- [[IA / Diagnóstico](https://github.com/ES2-UFPI/agronomIA/wiki/_new#-m%C3%B3dulo-ia--diagn%C3%B3stico)](#-módulo-ia--diagnóstico)
-- [[Oportunidades](https://github.com/ES2-UFPI/agronomIA/wiki/_new#-m%C3%B3dulo-oportunidades)](#-módulo-oportunidades)
-- [[Notificações](https://github.com/ES2-UFPI/agronomIA/wiki/_new#-m%C3%B3dulo-notifica%C3%A7%C3%B5es)](#-módulo-notificações)
-- [[Perfil](https://github.com/ES2-UFPI/agronomIA/wiki/_new#-m%C3%B3dulo-perfil)](#-módulo-perfil)
+- [[Auth](https://github.com/ES2-UFPI/agronomIA/wiki/Modulos/_edit#-m%C3%B3dulo-auth)](#-módulo-auth)
+- [[Feed](https://github.com/ES2-UFPI/agronomIA/wiki/Modulos/_edit#-m%C3%B3dulo-feed)](#-módulo-feed)
+- [[Chat](https://github.com/ES2-UFPI/agronomIA/wiki/Modulos/_edit#-m%C3%B3dulo-chat)](#-módulo-chat)
+- [[IA / Diagnóstico](https://github.com/ES2-UFPI/agronomIA/wiki/Modulos/_edit#-m%C3%B3dulo-ia--diagn%C3%B3stico)](#-módulo-ia--diagnóstico)
+- [[Oportunidades](https://github.com/ES2-UFPI/agronomIA/wiki/Modulos/_edit#-m%C3%B3dulo-oportunidades)](#-módulo-oportunidades)
+- [[Notificações](https://github.com/ES2-UFPI/agronomIA/wiki/Modulos/_edit#-m%C3%B3dulo-notifica%C3%A7%C3%B5es)](#-módulo-notificações)
+- [[Perfil](https://github.com/ES2-UFPI/agronomIA/wiki/Modulos/_edit#-m%C3%B3dulo-perfil)](#-módulo-perfil)
 
 ---
 
@@ -87,7 +122,44 @@ O módulo Auth utiliza o padrão **Observer** para propagar eventos de autentica
 
 Isso elimina o acoplamento direto entre Auth e os módulos que dependem do estado de sessão — cada módulo implementa a interface `AuthObserver` e reage de forma independente ao evento recebido.
 
-![Diagrama de Classes — Auth](./auth_class_diagram.png)
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    class AuthService {
+        <<Subject>>
+        -observers: List~AuthObserver~
+        +login(email, password): User
+        +logout(): void
+        +subscribe(observer): void
+        +unsubscribe(observer): void
+        -notify(event): void
+    }
+    class AuthObserver {
+        <<interface>>
+        +onAuthStateChanged(event): void
+    }
+    class FeedModule {
+        +onAuthStateChanged(event): void
+    }
+    class NotificationModule {
+        +onAuthStateChanged(event): void
+    }
+    class ProfileModule {
+        +onAuthStateChanged(event): void
+    }
+    class FirebaseAuth {
+        +signIn(email, password): User
+        +signOut(): void
+        +oAuthGoogle(): User
+    }
+
+    AuthService --> AuthObserver : notifica
+    AuthService --> FirebaseAuth : delega autenticação
+    FeedModule ..|> AuthObserver : implementa
+    NotificationModule ..|> AuthObserver : implementa
+    ProfileModule ..|> AuthObserver : implementa
+```
 
 ### Diagrama de Sequência — Login
 
@@ -136,7 +208,73 @@ O módulo Feed utiliza o padrão **Factory Method** para criação de diferentes
 
 Isso permite adicionar novos tipos de post no futuro sem modificar o código existente, seguindo o **Princípio Aberto/Fechado**.
 
-![Diagrama de Classes — Feed](./feed_class_diagram.png)
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    class FeedView {
+        +render(): void
+        +onPostTap(postId): void
+        +onRefresh(): void
+    }
+    class FeedViewModel {
+        -posts: List~Post~
+        +loadFeed(): void
+        +publishPost(data): void
+    }
+    class GetFeedUseCase {
+        +execute(): List~Post~
+    }
+    class FeedRepository {
+        +getAll(): List~Post~
+        +save(post): void
+    }
+    class PostFactory {
+        <<abstract>>
+        +createPost(data): Post*
+    }
+    class SimplePostFactory {
+        +createPost(data): SimplePost
+    }
+    class DiagnosticPostFactory {
+        +createPost(data): DiagnosticPost
+    }
+    class OpportunityPostFactory {
+        +createPost(data): OpportunityPost
+    }
+    class Post {
+        <<abstract>>
+        +id: string
+        +authorId: string
+        +content: string
+        +tags: List~string~
+        +createdAt: Date
+    }
+    class SimplePost
+    class DiagnosticPost {
+        +pathogen: string
+        +manejo: string
+        +imageUrl: string
+    }
+    class OpportunityPost {
+        +vagaId: string
+        +regiao: string
+        +cultura: string
+    }
+
+    FeedView --> FeedViewModel
+    FeedViewModel --> GetFeedUseCase
+    GetFeedUseCase --> FeedRepository
+    PostFactory <|-- SimplePostFactory
+    PostFactory <|-- DiagnosticPostFactory
+    PostFactory <|-- OpportunityPostFactory
+    Post <|-- SimplePost
+    Post <|-- DiagnosticPost
+    Post <|-- OpportunityPost
+    SimplePostFactory ..> SimplePost : cria
+    DiagnosticPostFactory ..> DiagnosticPost : cria
+    OpportunityPostFactory ..> OpportunityPost : cria
+```
 
 ### Tipos de Post
 
@@ -172,7 +310,43 @@ Isso permite adicionar novos tipos de post no futuro sem modificar o código exi
 - Histórico de mensagens persistido
 - Indicador de **profissional verificado** no chat
 
-![Diagrama de Classes — Chat](./chat_class_diagram.png)
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    class ChatView {
+        +renderMessages(): void
+        +onSend(msg): void
+        +onTagFilter(tag): void
+    }
+    class ChatViewModel {
+        -messages: List~Message~
+        -activeTag: string
+        +sendMessage(msg): void
+        +filterByTag(tag): void
+    }
+    class WebSocketClient {
+        +connect(roomId): void
+        +send(payload): void
+        +onMessage(cb): void
+    }
+    class ChatRepository {
+        +getHistory(): List~Message~
+        +saveMessage(msg): void
+    }
+    class Message {
+        +id: string
+        +text: string
+        +sender: string
+        +tag: string
+        +timestamp: Date
+    }
+
+    ChatView --> ChatViewModel
+    ChatViewModel --> WebSocketClient
+    ChatViewModel --> ChatRepository
+    ChatRepository --> Message
+```
 
 ### Canais por #tag
 
@@ -228,7 +402,41 @@ O módulo utiliza o padrão **Facade** para expor uma interface simples (`Diagno
 
 O código cliente não precisa conhecer nenhum desses passos — apenas chama `diagnose(image, description)`.
 
-![Diagrama de Classes — IA / Diagnóstico](./ia_class_diagram.png)
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    class DiagnosticFacade {
+        <<Facade>>
+        -processor: ImageProcessor
+        -client: AIApiClient
+        -formatter: ResponseFormatter
+        +diagnose(image, description): DiagnosticResult
+    }
+    class ImageProcessor {
+        +compress(image): File
+        +validate(image): bool
+    }
+    class AIApiClient {
+        -apiKey: string
+        +send(prompt): string
+    }
+    class ResponseFormatter {
+        +format(raw): DiagnosticResult
+    }
+    class DiagnosticResult {
+        +pathogen: string
+        +severity: string
+        +manejo: string
+        +confidence: float
+        +timestamp: Date
+    }
+
+    DiagnosticFacade --> ImageProcessor
+    DiagnosticFacade --> AIApiClient
+    DiagnosticFacade --> ResponseFormatter
+    ResponseFormatter ..> DiagnosticResult : retorna
+```
 
 ### Fluxo de Diagnóstico
 
@@ -268,7 +476,46 @@ Usuário tira foto / descreve problema
 - Notificação automática de novas vagas para estudantes cadastrados
 - Histórico de candidaturas do usuário
 
-![Diagrama de Classes — Oportunidades](./oportunidades_class_diagram.png)
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    class OportunidadesView {
+        +renderList(): void
+        +onSearch(filters): void
+        +onApply(vagaId): void
+    }
+    class OportunidadesViewModel {
+        -vagas: List~Vaga~
+        +searchByRegion(filters): void
+        +applyToVaga(vagaId): void
+    }
+    class OportunidadesRepository {
+        +getAll(filters): List~Vaga~
+        +apply(vagaId, userId): Candidatura
+        +save(vaga): void
+    }
+    class Vaga {
+        +id: string
+        +titulo: string
+        +regiao: string
+        +cultura: string
+        +tipo: TipoVaga
+        +produtorId: string
+        +dataExpiracao: Date
+    }
+    class Candidatura {
+        +vagaId: string
+        +userId: string
+        +status: string
+        +dataHora: Date
+    }
+
+    OportunidadesView --> OportunidadesViewModel
+    OportunidadesViewModel --> OportunidadesRepository
+    OportunidadesRepository --> Vaga
+    OportunidadesRepository --> Candidatura
+```
 
 ### Tipos de Vaga
 
@@ -327,7 +574,41 @@ O módulo de Notificações é acionado como **evento assíncrono** pelos demais
 
 Isso garante **desacoplamento total**: o Feed, por exemplo, não sabe que existe um sistema de notificações — apenas publica que uma nova postagem foi criada.
 
-![Diagrama de Classes — Notificações](./notificacoes_class_diagram.png)
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    class NotificationPublisher {
+        <<interface>>
+        +publish(event): void
+    }
+    class NotificationService {
+        -handlers: Map~EventType, List~Handler~~
+        +subscribe(type, handler): void
+        +unsubscribe(type): void
+        +publish(event): void
+    }
+    class FCMAdapter {
+        +sendPush(userId, msg): void
+        +registerDevice(token): void
+    }
+    class AppEvent {
+        +type: EventType
+        +payload: Map
+        +timestamp: Date
+    }
+    class NotificationPreference {
+        +userId: string
+        +enabledTypes: List~EventType~
+        +quietHoursStart: string
+        +quietHoursEnd: string
+    }
+
+    NotificationService ..|> NotificationPublisher : implementa
+    NotificationService --> FCMAdapter
+    NotificationService --> AppEvent : consome
+    NotificationService --> NotificationPreference : consulta
+```
 
 ### Mapeamento de Eventos
 
@@ -359,7 +640,49 @@ Isso garante **desacoplamento total**: o Feed, por exemplo, não sabe que existe
 - Histórico completo de **diagnósticos realizados**
 - Histórico de **candidaturas** a oportunidades
 
-![Diagrama de Classes — Perfil](./perfil_class_diagram.png)
+### Diagrama de Classes
+
+```mermaid
+classDiagram
+    class PerfilView {
+        +renderProfile(): void
+        +onEdit(): void
+        +onViewHistory(): void
+    }
+    class PerfilViewModel {
+        -user: User
+        -historico: List~DiagnosticoHistorico~
+        +loadProfile(): void
+        +updateProfile(data): void
+        +loadHistory(): void
+    }
+    class PerfilRepository {
+        +getById(id): User
+        +update(user): void
+        +getHistory(userId): List~DiagnosticoHistorico~
+    }
+    class User {
+        +id: string
+        +nome: string
+        +email: string
+        +tipo: UserType
+        +regiao: string
+        +reputacao: int
+        +certificado: bool
+        +especialidades: List~string~
+    }
+    class DiagnosticoHistorico {
+        +userId: string
+        +pathogen: string
+        +manejo: string
+        +dataHora: Date
+    }
+
+    PerfilView --> PerfilViewModel
+    PerfilViewModel --> PerfilRepository
+    PerfilRepository --> User
+    PerfilRepository --> DiagnosticoHistorico
+```
 
 ### Sistema de Reputação
 
