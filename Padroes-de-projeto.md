@@ -1,198 +1,185 @@
-````markdown
-# 🧩 Padrões de Projeto
+<html><body>
+<!--StartFragment--><html><head></head><body><h1>🧩 Padrões de Projeto</h1>
+<blockquote>
+<p>Padrões GoF aplicados no IAgroplant — um por módulo, escolhidos a partir do problema concreto de cada contexto.</p>
+</blockquote>
+<hr>
+<h2>Resumo</h2>
 
-> Padrões GoF aplicados no IAgroplant — um por módulo, escolhidos a partir do problema concreto de cada contexto.
+Padrão | Módulo | Problema resolvido
+-- | -- | --
+Observer | Auth | Propagar eventos de autenticação a múltiplos módulos sem acoplamento
+Factory Method | Feed | Criar diferentes tipos de post sem que o cliente conheça a classe concreta
+Facade | IA / Diagnóstico | Esconder a complexidade do pipeline de diagnóstico atrás de uma interface simples
 
----
 
-## Resumo
-
-| Padrão | Módulo | Problema resolvido |
-|--------|--------|--------------------|
-| **Observer** | Auth | Propagar eventos de autenticação a múltiplos módulos sem acoplamento |
-| **Factory Method** | Feed | Criar diferentes tipos de post sem que o cliente conheça a classe concreta |
-| **Facade** | IA / Diagnóstico | Esconder a complexidade do pipeline de diagnóstico atrás de uma interface simples |
-
----
-
-# Observer — Módulo Auth
-
-## O problema
-
-Quando o usuário faz login ou logout, vários módulos precisam reagir: o Feed precisa recarregar, o módulo de Notificações precisa registrar o token FCM, o Perfil precisa carregar os dados do usuário. Sem o Observer, o `AuthService` teria que chamar cada um desses módulos diretamente — criando acoplamento forte e um código que cresce a cada novo módulo adicionado.
-
-## A solução
-
-O `AuthService` atua como **Subject**: mantém uma lista de observadores e os notifica quando o estado de sessão muda. Cada módulo implementa a interface `AuthObserver` e decide por conta própria como reagir ao evento — o Auth não precisa saber quem escuta.
-
-## Por que Observer e não os outros padrões do projeto?
-
-- **Factory Method** cria objetos — não resolve o problema de comunicação entre módulos.
-- **Facade** simplifica chamadas — mas o Auth ainda precisaria conhecer cada módulo para chamá-los manualmente.
-- **Observer** inverte a dependência: quem quer saber do evento se registra. Adicionar um novo módulo não toca uma linha do `AuthService`.
+<hr>
+<h2>Observer — Módulo Auth</h2>
+<h3>O problema</h3>
+<p>Quando o usuário faz login ou logout, vários módulos precisam reagir: o Feed precisa recarregar, o módulo de Notificações precisa registrar o token FCM, o Perfil precisa carregar os dados do usuário. Sem o Observer, o <code>AuthService</code> teria que chamar cada um desses módulos diretamente — criando acoplamento forte e um código que cresce a cada novo módulo adicionado.</p>
+<h3>A solução</h3>
+<p>O <code>AuthService</code> atua como <strong>Subject</strong>: mantém uma lista de observadores e os notifica quando o estado de sessão muda. Cada módulo implementa a interface <code>AuthObserver</code> e decide por conta própria como reagir ao evento — o Auth não precisa saber quem escuta.</p>
+<h3>Por que Observer e não os outros padrões do projeto?</h3>
+<ul>
+<li><strong>Factory Method</strong> cria objetos — não resolve o problema de comunicação entre módulos.</li>
+<li><strong>Facade</strong> simplifica chamadas — mas o Auth ainda precisaria conhecer cada módulo para chamá-los manualmente.</li>
+<li><strong>Observer</strong> inverte a dependência: quem quer saber do evento se registra. Adicionar um novo módulo não toca uma linha do <code>AuthService</code>.
 
 ## Diagrama de Classes
 
 ```mermaid
 classDiagram
-    class AuthService {
-        <<Subject>>
-        +login(email, password)
-        +logout()
-        +subscribe(observer)
-        +unsubscribe(observer)
-        +notify(event)
-    }
 
-    class AuthObserver {
-        <<interface>>
-        +onAuthStateChanged(event)
-    }
+class AuthService {
+    +login(email, password)
+    +logout()
+    +subscribe(observer)
+    +unsubscribe(observer)
+    -notify(event)
+}
 
-    class FeedModule {
-        +onAuthStateChanged(event)
-    }
+class AuthObserver {
+    <<interface>>
+    +onAuthStateChanged(event)
+}
 
-    class NotificationModule {
-        +onAuthStateChanged(event)
-    }
+class FeedModule {
+    +onAuthStateChanged(event)
+}
 
-    class ProfileModule {
-        +onAuthStateChanged(event)
-    }
+class NotificationModule {
+    +onAuthStateChanged(event)
+}
 
-    class FirebaseAuth {
-        +signIn(email, password)
-        +signOut()
-        +oAuthGoogle()
-    }
+class ProfileModule {
+    +onAuthStateChanged(event)
+}
 
-    AuthService --> AuthObserver : notifica
-    AuthService --> FirebaseAuth : autentica
+class FirebaseAuth {
+    +signIn(email, password)
+    +signOut()
+    +oAuthGoogle()
+}
 
-    FeedModule ..|> AuthObserver
-    NotificationModule ..|> AuthObserver
-    ProfileModule ..|> AuthObserver
+AuthService --> AuthObserver : notify
+AuthService --> FirebaseAuth : delegate
+
+FeedModule ..|> AuthObserver
+NotificationModule ..|> AuthObserver
+ProfileModule ..|> AuthObserver
 ```
 
----
-
-# Factory Method — Módulo Feed
-
-## O problema
-
-O Feed precisa criar diferentes tipos de publicação: um post simples de texto, um post de diagnóstico com patógeno e manejo, e um post de oportunidade de estágio. Sem o padrão, o código de criação ficaria cheio de `if/else` espalhado, e adicionar um novo tipo de post exigiria alterar múltiplos pontos do sistema.
-
-## A solução
-
-Cada tipo de post tem sua própria **fábrica concreta** que estende `PostFactory`. O código cliente chama `createPost(data)` sem precisar saber qual classe concreta está sendo instanciada. Para adicionar um novo tipo de post, basta criar uma nova fábrica — nenhum código existente é modificado.
-
+<h2>Factory Method — Módulo Feed</h2>
+<h3>O problema</h3>
+<p>O Feed precisa criar diferentes tipos de publicação: um post simples de texto, um post de diagnóstico com patógeno e manejo, e um post de oportunidade de estágio. Sem o padrão, o código de criação ficaria cheio de <code>if/else</code> espalhado, e adicionar um novo tipo de post exigiria alterar múltiplos pontos do sistema.</p>
+<h3>A solução</h3>
+<p>Cada tipo de post tem sua própria <strong>fábrica concreta</strong> que estende <code>PostFactory</code>. O código cliente chama <code>createPost(data)</code> sem precisar saber qual classe concreta está sendo instanciada. Para adicionar um novo tipo de post, basta criar uma nova fábrica — nenhum código existente é modificado.</p>
 ## Diagrama de Classes
 
 ```mermaid
 classDiagram
-    class PostFactory {
-        <<abstract>>
-        +createPost(data)
-    }
 
-    class SimplePostFactory {
-        +createPost(data)
-    }
+class PostFactory {
+    <<abstract>>
+    +createPost(data): Post
+}
 
-    class DiagnosticPostFactory {
-        +createPost(data)
-    }
+class SimplePostFactory {
+    +createPost(data): SimplePost
+}
 
-    class OpportunityPostFactory {
-        +createPost(data)
-    }
+class DiagnosticPostFactory {
+    +createPost(data): DiagnosticPost
+}
 
-    class Post {
-        <<abstract>>
-        +id
-        +authorId
-        +content
-        +createdAt
-    }
+class OpportunityPostFactory {
+    +createPost(data): OpportunityPost
+}
 
-    class SimplePost
+class Post {
+    <<abstract>>
+    +id: string
+    +authorId: string
+    +content: string
+    +tags: List~string~
+    +createdAt: Date
+}
 
-    class DiagnosticPost {
-        +pathogen
-        +manejo
-        +imageUrl
-    }
+class SimplePost
 
-    class OpportunityPost {
-        +vagaId
-        +regiao
-        +cultura
-    }
+class DiagnosticPost {
+    +pathogen: string
+    +manejo: string
+    +imageUrl: string
+}
 
-    SimplePostFactory --|> PostFactory
-    DiagnosticPostFactory --|> PostFactory
-    OpportunityPostFactory --|> PostFactory
+class OpportunityPost {
+    +vagaId: string
+    +regiao: string
+    +cultura: string
+}
 
-    SimplePost --|> Post
-    DiagnosticPost --|> Post
-    OpportunityPost --|> Post
+SimplePostFactory --|> PostFactory
+DiagnosticPostFactory --|> PostFactory
+OpportunityPostFactory --|> PostFactory
 
-    SimplePostFactory ..> SimplePost : cria
-    DiagnosticPostFactory ..> DiagnosticPost : cria
-    OpportunityPostFactory ..> OpportunityPost : cria
+SimplePost --|> Post
+DiagnosticPost --|> Post
+OpportunityPost --|> Post
+
+SimplePostFactory ..> SimplePost : cria
+DiagnosticPostFactory ..> DiagnosticPost : cria
+OpportunityPostFactory ..> OpportunityPost : cria
 ```
 
----
-
-# Facade — Módulo IA / Diagnóstico
-
-## O problema
-
-O pipeline de diagnóstico envolve várias etapas independentes: comprimir e validar a imagem, montar um prompt com vocabulário agronômico, chamar a API externa e formatar a resposta bruta em um resultado estruturado. Expor toda essa complexidade ao código cliente tornaria o módulo difícil de usar e de manter.
-
-## A solução
-
-A `DiagnosticFacade` expõe um único método — `diagnose(image, description)` — que orquestra internamente todas as etapas. O cliente não precisa conhecer `ImageProcessor`, `AIApiClient` ou `ResponseFormatter`. Se a API externa mudar, ou o formato da resposta mudar, apenas a Facade e suas dependências precisam ser ajustadas.
-
+<h2>Facade — Módulo IA / Diagnóstico</h2>
+<h3>O problema</h3>
+<p>O pipeline de diagnóstico envolve várias etapas independentes: comprimir e validar a imagem, montar um prompt com vocabulário agronômico, chamar a API externa e formatar a resposta bruta em um resultado estruturado. Expor toda essa complexidade ao código cliente tornaria o módulo difícil de usar e de manter.</p>
+<h3>A solução</h3>
+<p>A <code>DiagnosticFacade</code> expõe um único método — <code>diagnose(image, description)</code> — que orquestra internamente todas as etapas. O cliente não precisa conhecer <code>ImageProcessor</code>, <code>AIApiClient</code> ou <code>ResponseFormatter</code>. Se a API externa mudar, ou o formato da resposta mudar, apenas a Facade e suas dependências precisam ser ajustadas.</p>
 ## Diagrama de Classes
 
 ```mermaid
 classDiagram
-    class DiagnosticFacade {
-        <<Facade>>
-        +diagnose(image, description)
-    }
 
-    class ImageProcessor {
-        +compress(image)
-        +validate(image)
-    }
+class DiagnosticFacade {
+    <<Facade>>
+    -processor: ImageProcessor
+    -client: AIApiClient
+    -formatter: ResponseFormatter
+    +diagnose(image, description): DiagnosticResult
+}
 
-    class AIApiClient {
-        +send(prompt)
-    }
+class ImageProcessor {
+    +compress(image): File
+    +validate(image): bool
+}
 
-    class ResponseFormatter {
-        +format(raw)
-    }
+class AIApiClient {
+    -apiKey: string
+    +send(prompt): string
+}
 
-    class DiagnosticResult {
-        +pathogen
-        +severity
-        +manejo
-        +confidence
-        +timestamp
-    }
+class ResponseFormatter {
+    +format(raw): DiagnosticResult
+}
 
-    DiagnosticFacade --> ImageProcessor
-    DiagnosticFacade --> AIApiClient
-    DiagnosticFacade --> ResponseFormatter
+class DiagnosticResult {
+    +pathogen: string
+    +severity: string
+    +manejo: string
+    +confidence: float
+    +timestamp: Date
+}
 
-    ResponseFormatter ..> DiagnosticResult : retorna
+DiagnosticFacade --> ImageProcessor
+DiagnosticFacade --> AIApiClient
+DiagnosticFacade --> ResponseFormatter
+
+ResponseFormatter ..> DiagnosticResult : retorna
 ```
-
----
 
 *← [Módulos](./Modulos) · [Home](./Home)*
-````
+<p><em>← <a>Módulos</a> · <a>Home</a></em></p></body></html><!--EndFragment-->
+</body>
+</html>
