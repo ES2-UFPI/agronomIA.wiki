@@ -1,23 +1,25 @@
-<html><body>
-<!--StartFragment--><html><head></head><body><h1>📋 Product Backlog</h1>
-<blockquote>
-<p>Histórias de usuário do IAgroplant — organizadas por persona e módulo relacionado.</p>
-</blockquote>
-<hr>
-<h2>Histórias de Usuário</h2>
+# 📋 Product Backlog
 
-# | Persona | História | Módulo
--- | -- | -- | --
-1 | Alice (estudante) | Como estudante, quero receber notificações de estágios próximos à minha localização | Oportunidades · Notificações
-2 | Emerson (agrônomo) | Como agrônomo, quero filtrar posts por #tag de cultura ou praga específica | Feed · Chat
-3 | Joanderson (produtor) | Como produtor, quero enviar foto de uma planta doente e receber indicação de manejo | IA / Diagnóstico
-4 | Fernanda (consumidora) | Como consumidora, quero filtrar produtores por tipo de cultivo (orgânico/sem agrotóxico) | Feed · Perfil
-5 | Daniel (iniciante) | Como iniciante, quero uma tela de direcionamento inicial que me indique por onde começar | Auth · Perfil
-6 | Alberto (produtor) | Como produtor, quero encontrar um profissional para vistoriar minha plantação | Oportunidades · Chat
-7 | Carlos (aluno) | Como aluno, quero encontrar projetos de reflorestamento de áreas desmatadas | Feed · Oportunidades
-8 | Endrick (agrônomo) | Como agrônomo, quero saber mais sobre plantio de macaxeira com especialistas | Chat · Feed
-9 | Bernardo (produtor) | Como produtor, quero resolver o problema de folhas queimadas nos meus pés de goiaba | IA / Diagnóstico · Chat
-10 | Carla (técnica) | Como técnica, quero acessar histórico de diagnósticos já resolvidos por outros profissionais | Perfil · IA / Diagnóstico
+> Histórias de usuário do IAgroplant — organizadas por persona e módulo relacionado.
+
+---
+
+## Histórias de Usuário
+
+| # | Persona | História | Módulo |
+|---|---|---|---|
+| 1 | Alice (estudante) | Como estudante, quero receber notificações de estágios próximos à minha localização | Oportunidades · Notificações |
+| 2 | Emerson (agrônomo) | Como agrônomo, quero filtrar posts por #tag de cultura ou praga específica | Feed · Chat |
+| 3 | Joanderson (produtor) | Como produtor, quero enviar foto de uma planta doente e receber indicação de manejo | IA / Diagnóstico |
+| 4 | Fernanda (consumidora) | Como consumidora, quero filtrar produtores por tipo de cultivo (orgânico/sem agrotóxico) | Feed · Perfil |
+| 5 | Daniel (iniciante) | Como iniciante, quero uma tela de direcionamento inicial que me indique por onde começar | Auth · Perfil |
+| 6 | Alberto (produtor) | Como produtor, quero encontrar um profissional para vistoriar minha plantação | Oportunidades · Chat |
+| 7 | Carlos (aluno) | Como aluno, quero encontrar projetos de reflorestamento de áreas desmatadas | Feed · Oportunidades |
+| 8 | Endrick (agrônomo) | Como agrônomo, quero saber mais sobre plantio de macaxeira com especialistas | Chat · Feed |
+| 9 | Bernardo (produtor) | Como produtor, quero resolver o problema de folhas queimadas nos meus pés de goiaba | IA / Diagnóstico · Chat |
+| 10 | Carla (técnica) | Como técnica, quero acessar histórico de diagnósticos já resolvidos por outros profissionais | Perfil · IA / Diagnóstico |
+
+---
 
 
 <hr>
