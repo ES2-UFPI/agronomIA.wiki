@@ -9,7 +9,7 @@
 Camada | Tecnologia | Motivação
 -- | -- | --
 Frontend / Mobile | React Native (TypeScript) | Multiplataforma (Android, iOS) com uma única codebase; ecossistema JavaScript amplo e compatível com o restante do stack
-Backend | Node.js + Express | Alta concorrência — essencial para o chat em tempo real via WebSocket
+Backend | Node.js + PythonDjango| Alta concorrência — essencial para o chat em tempo real via WebSocket
 Banco de Dados | PostgreSQL via Supabase | Relacional, suporta dados estruturados; Supabase oferece realtime, auth integrado e painel visual sem custo inicial
 Autenticação | Firebase Auth + JWT | OAuth integrado (Google/Apple) sem precisar gerenciar senhas; JWT para autorização stateless nas requisições à API
 Notificações Push | Firebase Cloud Messaging | Padrão de mercado para push em Android e iOS; integração direta com Firebase Auth
