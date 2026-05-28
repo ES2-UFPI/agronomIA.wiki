@@ -8,7 +8,7 @@
 
 Data | Versão | Descrição | Ator
 -- | -- | -- | --
-27/05/2026 | 0.1 | Sprint 1: Planejamento | (Líder da Sprint)
+27/05/2026 | 0.1 | Sprint 1: Planejamento | (Lucas)
 
 
 <hr>
