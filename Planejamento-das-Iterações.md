@@ -46,7 +46,7 @@ Data | Versão | Descrição | Ator
 
 | Data | Versão | Descrição | Ator |
 |------|--------|-----------|------|
-| 27/05/2026 | 0.1 | Sprint 1: Planejamento | _(Líder da Sprint)_ |
+| 27/05/2026 | 0.1 | Sprint 1: Planejamento | _Lucas_ |
 
 ---
 
