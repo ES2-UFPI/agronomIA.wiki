@@ -1,115 +1,64 @@
-<html><body>
-<!--StartFragment--><html><head></head><body><h1>Planejamento das Iterações</h1>
-<h2>Atalhos</h2>
-<ul>
-<li><a href="#1%C2%AA-itera%C3%A7%C3%A3o">1ª Iteração</a></li>
-</ul>
-<h2>Histórico de revisões deste documento</h2>
-
-Data | Versão | Descrição | Ator
--- | -- | -- | --
-27/05/2026 | 0.1 | Sprint 1: Planejamento | Lucas
-
-
-<hr>
-<h3>Sprint Review</h3>
-<p><strong>Planejado</strong></p>
-<ul>
-<li><em>(preencher ao final da sprint)</em></li>
-</ul>
-<p><strong>Implementado</strong></p>
-<ul>
-<li><em>(preencher ao final da sprint)</em></li>
-</ul>
-<hr>
-<h3>Sprint Retrospective</h3>
-<p><strong>Problemas</strong></p>
-<ul>
-<li><em>(preencher ao final da sprint)</em></li>
-</ul>
-<p><strong>Ações</strong></p>
-<ul>
-<li><em>(preencher ao final da sprint)</em></li>
-</ul>
-<hr>
-<h2>2ª Iteração</h2>
-<p><em>(a preencher)</em></p>
-<h2>3ª Iteração</h2>
-<p><em>(a preencher)</em></p></body></html><!--EndFragment-->
-</body>
-</html># Planejamento das Iterações
+# Planejamento das Iterações
 
 ## Atalhos
-- [[1ª Iteração](https://github.com/ES2-UFPI/IAgroplant/wiki/_new#1%C2%AA-itera%C3%A7%C3%A3o)](#1ª-iteração)
+- [1ª Iteração (Sprint I)](#1ª-iteração)
 
 ## Histórico de revisões deste documento
 
 | Data | Versão | Descrição | Ator |
 |------|--------|-----------|------|
-| 27/05/2026 | 0.1 | Sprint 1: Planejamento | _Lucas_ |
+| 27/05/2026 | 0.1 | Sprint 1: Planejamento | Lucas |
+| 10/06/2026 | 0.2 | Sprint 1: Planejamento da Sprint | Lucas Almeida |
 
 ---
 
 ## 1ª Iteração
 
-### Informações do Sprint
+### Informações da Sprint
 
 | Descrição | Valor |
 |-----------|-------|
-| Data de Início | _(preencher)_ |
-| Data de Término | _(preencher)_ |
+| Data de Início | 28/05/2026 |
+| Data de Término | 11/06/2026 |
 | Total de Pontos | _(preencher após Planning Poker)_ |
-| Duração | _(preencher)_ |
-| Líder | _(preencher — atualizar também na [[wiki do projeto](https://github.com/ES2-UFPI/2024-1/wiki)](https://github.com/ES2-UFPI/2024-1/wiki))_ |
+| Duração | 14 dias |
+| Líder da Sprint | Lucas Almeida |
 
 ### Papéis
 
 | Papel | Nome |
 |-------|------|
-| Dono do Produto | _(Lucas Almeida)_ |
-| Desenvolvedor e Revisor | _(Jordanne Filho )_ |
-| Desenvolvedor e Revisor | _(Douglas Calvacante)_ |
-| Desenvolvedor e Revisor | _(Emmanuel Mendes)_ |
-| Desenvolvedor e Revisor | _(João Felipe)_ |
+| Líder da Sprint, Desenvolvedor e Revisor | Lucas Almeida |
+| Desenvolvedor e Revisor | Jordanne Filho |
+| Desenvolvedor e Revisor | Douglas Calvacante |
+| Desenvolvedor e Revisor | Emmanuel Mendes |
+| Desenvolvedor e Revisor | João Felipe |
 
 ---
 
-### Backlog Selecionado
+### Planejamento da Sprint
 
-Itens do Product Backlog selecionados para esta iteração, seguindo ordem de prioridade (mais relevante para o usuário):
+| Atividade | Issue | Pontos | Responsável | Finalizada |
+|-----------|-------|--------|-------------|------------|
+| Módulo I (Front-end login) — estrutura base | #1 | | Lucas Almeida | [ ] |
+| Módulo I (Backend) — estrutura base | #2 | | Lucas Almeida | [ ] |
+| Módulo Chat I — estrutura base | #3 | | Douglas Calvacante | [ ] |
+| Módulo Feed I — estrutura base | #4 | | Lucas Almeida | [ ] |
+| Módulo Perfil I | #5 | | Lucas Almeida | [ ] |
+| UX/UI Front | #6 | | Lucas Almeida | [ ] |
+| Lógica Interna do Front-end | #8 | | Lucas Almeida | [ ] |
+| Configurar dependências e settings JWT — Instalar | #10 | | Emmanuel Mendes | [ ] |
+| Configurar dependências e settings JWT | #11 | | Emmanuel Mendes | [ ] |
+| Criar entidade User no domínio | #12 | | Emmanuel Mendes | [ ] |
+| Configuração e Infraestrutura JWT | #13 | | Emmanuel Mendes | [ ] |
+| Lógica Interna do Back-end JWT | #14 | | Emmanuel Mendes | [ ] |
+| Funcionalidades backend do chat | #16 | | Douglas Calvacante | [ ] |
+| Desenvolver interface do chat em tempo real | #17 | | Douglas Calvacante | [ ] |
+| Regras de negócio e feed personalizado | #19 | | Jordanne Filho | [ ] |
+| Criação de UI/UX telas completas da aplicação | #21 | | Lucas Almeida | [ ] |
+| Modelagem do banco de dados | #22 | | _(preencher)_ | [ ] |
 
-1. **Cadastro / Autenticação** — Login com Google (OAuth), geração de JWT, controle de permissões e verificação profissional.
-2. **Feed** — Publicação e visualização de conteúdo técnico.
-
----
-
-### História Planejada do Sprint
-
-| Backlog Item | Atividade | Issues | Pontos | Responsável | Finalizada |
-|---|---|---|---|---|---|
-| Cadastro – Login Google (Frontend) | Implementar botão "Entrar com Google" | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Integração OAuth Google no frontend | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Recebimento e armazenamento do token Google | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Envio do token para a API | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Armazenamento do JWT da aplicação | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Controle visual de permissões | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Bloqueio visual de funcionalidades | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Tela de onboarding / verificação profissional | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Envio de documentos/dados de validação | # | | | ☐ |
-| Cadastro – Login Google (Frontend) | Renovação de sessão e logout | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Validação do token Google | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Criação e gerenciamento de usuários | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Geração e validação do JWT próprio | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Middleware de autenticação e autorização | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Controle de roles e trust level | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Sistema de verificação profissional / validação de credenciais | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Atualização de permissões e refresh token | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Proteção de rotas, auditoria/logs e persistência de sessão | # | | | ☐ |
-| Cadastro – Login Google (Backend) | Integração com banco de dados | # | | | ☐ |
-| Feed | Publicação de conteúdo técnico | # | | | ☐ |
-| Feed | Visualização de conteúdo técnico | # | | | ☐ |
-
-> **Nota:** Preencher os campos de _Issues_ (número da issue no repositório) e _Pontos_ após a sessão de Planning Poker. Associar cada issue ao responsável correspondente.
+> **Nota:** Preencher os campos de _Pontos_ após a sessão de Planning Poker. Associar cada issue ao responsável correspondente conforme distribuição final da equipe.
 
 ---
 
@@ -117,9 +66,11 @@ Itens do Product Backlog selecionados para esta iteração, seguindo ordem de pr
 
 | Membro | Desempenho | Avaliação |
 |--------|------------|-----------|
-| _(preencher)_ | | |
-| _(preencher)_ | | |
-| _(preencher)_ | | |
+| Lucas Almeida | | |
+| Jordanne Filho | | |
+| Douglas Calvacante | | |
+| Emmanuel Mendes | | |
+| João Felipe | | |
 
 ---
 
