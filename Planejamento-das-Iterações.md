@@ -66,10 +66,11 @@ Data | Versão | Descrição | Ator
 
 | Papel | Nome |
 |-------|------|
-| Dono do Produto | _(preencher)_ |
-| Desenvolvedor e Revisor | _(preencher)_ |
-| Desenvolvedor e Revisor | _(preencher)_ |
-| Desenvolvedor e Revisor | _(preencher)_ |
+| Dono do Produto | _(Lucas Almeida)_ |
+| Desenvolvedor e Revisor | _(Jordanne Filho )_ |
+| Desenvolvedor e Revisor | _(Douglas Calvacante)_ |
+| Desenvolvedor e Revisor | _(Emmanuel Mendes)_ |
+| Desenvolvedor e Revisor | _(João Felipe)_ |
 
 ---
 
