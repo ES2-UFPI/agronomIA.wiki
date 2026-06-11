@@ -44,7 +44,7 @@
 | Módulo I (Backend) — estrutura base | #2 | | Lucas Almeida | [X] |
 | Módulo Chat I — estrutura base | #3 | | Douglas Calvacante | [X] |
 | Módulo Feed I — estrutura base | #4 | | Lucas Almeida | [X] |
-| Módulo Perfil I | #5 | | João Felipe | [ ] |
+| Módulo Perfil I | #5 | | João Felipe | [X] |
 | UX/UI Front | #6 | | Lucas Almeida | [X] |
 | Lógica Interna do Front-end | #8 | | Lucas Almeida | [X] |
 | Configurar dependências e settings JWT — Instalar | #10 | | Emmanuel Mendes | [X] |
