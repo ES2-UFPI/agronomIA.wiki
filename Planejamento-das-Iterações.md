@@ -63,15 +63,18 @@
 
 ---
 
-### Avaliação do Desempenho
+## 4. Avaliação da Equipe
 
-| Membro | Desempenho | Avaliação |
-|--------|------------|-----------|
-| Lucas Almeida | | |
-| Jordanne Filho | | |
-| Douglas Calvacante | | |
-| Emmanuel Mendes | | |
-| João Felipe | | |
+Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), distribuídos pelo líder entre os 5 membros. 1,0 indica contribuição equivalente à esperada; valores abaixo/acima penalizam/bonificam.
+
+| Integrante | Atividades desenvolvidas | Pontuação |
+|------------|---------------------------|-----------|
+| Lucas Almeida (Líder da Sprint) | Estrutura base do Front-end (login), Backend (estrutura base), UX/UI Front, lógica interna do Front-end, criação de UI/UX das telas completas da aplicação; coordenação geral da Sprint. | 1,0 |
+| Jordanne Filho | Módulo Feed I — estrutura completa do módulo (11 arquivos: types, factories com Factory Method para 3 tipos de post — simples, diagnóstico via IA e oportunidade —, components PostCard/FilterBar/ComposeBox, hook useFeed, postService mock e FeedScreen); implementação das regras de negócio do feed personalizado, incluindo paginação, filtros por categoria, curtidas com optimistic update e badges por tipo de post. | 1,0 |
+| Douglas Calvacante | Módulo Chat I — estrutura base; funcionalidades de backend do chat; desenvolvimento da interface do chat em tempo real (em andamento). | 1,0 |
+| Emmanuel Mendes | Módulo de Autenticação Backend JWT completo — configuração de dependências e settings JWT, entidade User no domínio, AuthRepository, TokenService, LoginUseCase, RefreshTokenUseCase, SupabaseAuthRepository, LoginView/RefreshTokenView, JWTMiddleware, rotas de autenticação e suíte de testes unitários (PR #15, branch feature/modulo-i-backend-jwt → main). | 1,0 |
+| João Felipe | Módulo Perfil I — estrutura base e desenvolvimento das funcionalidades de perfil do usuário dentro da aplicação, contribuindo para a base de telas e fluxos da camada de apresentação do projeto. | 1,0 |
+| **Total** | | **5,0** |
 
 ---
 
