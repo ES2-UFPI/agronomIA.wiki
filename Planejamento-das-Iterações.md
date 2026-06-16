@@ -9,6 +9,7 @@
 |------|--------|-----------|------|
 | 27/05/2026 | 0.1 | Sprint 1: Planejamento | Lucas |
 | 10/06/2026 | 0.2 | Sprint 1: Planejamento da Sprint | Lucas Almeida |
+| 16/06/2026 | 0.3 | Sprint 1: Documentação do encerramento (Review + Retrospective) | Lucas Almeida |
 
 ---
 
@@ -49,7 +50,7 @@
 | Lógica Interna do Front-end | #8 | | Lucas Almeida | [X] |
 | Configurar dependências e settings JWT — Instalar | #10 | | Emmanuel Mendes | [X] |
 | Configurar dependências e settings JWT | #11 | | Emmanuel Mendes | [X] |
-| Criar entidade User no domínio | #12 | | Emmanuel Mendes | [ ] |
+| Criar entidade User no domínio | #12 | | Emmanuel Mendes | [X] |
 | Configuração e Infraestrutura JWT | #13 | | Emmanuel Mendes | [X] |
 | Lógica Interna do Back-end JWT | #14 | | Emmanuel Mendes | [X] |
 | Funcionalidades backend do chat | #16 | | Douglas Calvacante | [X] |
@@ -77,27 +78,67 @@
 ### Sprint Review
 
 **Planejado**
-- _(preencher ao final da sprint)_
+- Módulo de Autenticação (Backend JWT): geração/validação de tokens, entidade `User`, contrato `AuthRepository`, `TokenService`, `LoginUseCase`, `RefreshTokenUseCase`, repositório `SupabaseAuthRepository`, controllers/rotas REST e middleware de proteção de rotas
+- Módulo Feed: estrutura completa de diretórios (types, factories, components, hooks, services, screen), com exibição de posts, filtros por categoria, curtidas e composição de posts
+- Módulo Chat: estrutura base e funcionalidades de backend
+- Módulo Front-end (login, UX/UI, lógica interna): estrutura base e telas
 
 **Implementado**
-- _(preencher ao final da sprint)_
+- **Backend JWT (PR #15, branch `feature/modulo-i-backend-jwt` → `main`)**: todas as entregas planejadas foram concluídas — entidade `User`, `AuthRepository`, `TokenService` (access token 15 min, refresh token 7 dias), `LoginUseCase`, `RefreshTokenUseCase`, `SupabaseAuthRepository`, `LoginView`/`RefreshTokenView`, `JWTMiddleware`, rotas `/auth/login` e `/auth/refresh`, `settings_jwt.py` e suíte de testes unitários (6 cenários cobrindo login e refresh)
+- **Módulo Feed (branch `correcao_feed`)**: 11 arquivos criados cobrindo types, factories (Factory Method com 3 tipos de post — simples, diagnóstico via IA e oportunidade), componentes (`PostCard`, `FilterBar`, `ComposeBox`), hook `useFeed`, `postService` (mock) e `FeedScreen`; recursos entregues incluem paginação, filtros por categoria, curtidas com optimistic update e badges por tipo de post
+- Demais módulos (Chat, Perfil, Front-end): estrutura base entregue conforme planejado nas respectivas issues
 
 ---
 
 ### Sprint Retrospective
 
 **Problemas**
-- _(preencher ao final da sprint)_
+
+*Backend JWT:*
+1. Verificação de senha (`verify_password`) implementada no repositório mas não integrada ao `LoginUseCase`, permitindo login sem validar a senha real — Segurança
+2. `SupabaseAuthRepository` instanciado diretamente no controller, quebrando injeção de dependência e dificultando testes — Arquitetura
+3. Ausência de trailing slash nas rotas, podendo causar redirecionamento inesperado — Configuração
+4. `settings_jwt.py` separado do `settings.py` principal, gerando ambiguidade sobre qual arquivo está ativo — Ambiente
+5. Falta de testes de integração reais com o Supabase (apenas testes unitários com mocks) — Qualidade/Testes
+
+*Módulo Feed:*
+1. `postService` (em `application/services`) importa de `presentation/`, violando a separação de camadas da Clean Architecture — Severidade média
+2. Dependência implícita do Firebase Auth em `useFeed` e `postService`, sem mock/fallback para ambiente de dev/test — Severidade alta
+3. Ausência total de testes unitários (`.test.ts`/`.spec.ts`) — Severidade média
+4. Mock data estático, sem cobertura de casos extremos (posts vazios, tags longas) — Severidade baixa
+5. Documentação técnica incompleta (sem comentários de decisões de design nem `INTEGRATION.md`) — Severidade baixa
 
 **Ações**
-- _(preencher ao final da sprint)_
+
+*Backend JWT (Time Backend):*
+1. Integrar `verify_password` ao `LoginUseCase` para validar senha via bcrypt antes de emitir tokens — Prioridade Alta
+2. Implementar Composition Root / injeção de dependência no controller — Prioridade Alta
+3. Adicionar trailing slash nas rotas ou configurar `APPEND_SLASH=False` explicitamente — Prioridade Média
+4. Consolidar `settings_jwt.py` no `settings.py` principal e documentar hierarquia de configurações por ambiente — Prioridade Média
+5. Criar testes de integração com Supabase em ambiente de staging — Prioridade Baixa
+
+*Módulo Feed:*
+1. Refatorar importações de `postService.ts` para respeitar a Clean Architecture — Prioridade Alta (Dev)
+2. Adicionar fallback/mock para Firebase Auth em modo development — Prioridade Alta (Dev)
+3. Criar testes unitários para factories e hooks (`useFeed.test.ts`) — Prioridade Média (QA)
+4. Criar `INTEGRATION.md` com guia de setup no `App.tsx` — Prioridade Média (Dev)
+5. Expandir `MOCK_POSTS` com edge cases — Prioridade Baixa (Dev, Backlog)
+6. Documentar diagrama de fluxo do Feed (publicação → like → paginação) — Prioridade Baixa (Tech Lead, Backlog)
+
+**Pendências para a Próxima Iteração**
+- Integrar verificação de senha (bcrypt) no fluxo de login
+- Implementar Composition Root para injeção de dependências nos controllers
+- Criar endpoint de logout com invalidação de refresh token
+- Testes de integração com Supabase em staging
+- Consolidar configurações de settings e documentar ambientes
+- Avaliar blacklist de tokens para revogação
+- Integração do Feed com Firebase (auth + Firestore) e upload de imagens (Cloudinary)
+- Testes end-to-end (Detox ou Maestro) no módulo Feed
 
 ---
 
 ## 2ª Iteração
-
 _(a preencher)_
 
 ## 3ª Iteração
-
 _(a preencher)_
