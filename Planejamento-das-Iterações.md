@@ -304,7 +304,7 @@ Além disso, o padrão facilita a extensibilidade do sistema. Caso futuramente s
 *   *A Solução:* A DiagnosticFacade encapsula toda essa complexidade operacional sob um único método público simples: diagnose(image, description). A tela de diagnóstico do aplicativo consome o serviço da fachada sem precisar conhecer chaves de autenticação, APIs de IA ou conversores de dados.
 
 Para evitar que a tela de diagnóstico conheça todos esses detalhes, foi criada uma fachada que oferece um método simples para executar o diagnóstico.
-No frontend mobile, a fachada está localizada em:
+No frontend mobile, a facade está localizada em:
 
 IAgroplant-Mobile/mobile/facade/DiagnosticFacade.ts
 
