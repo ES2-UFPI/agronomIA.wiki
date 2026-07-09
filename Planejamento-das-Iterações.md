@@ -364,6 +364,24 @@ A estrutura de testes está separada por categorias:
 - `tests/e2e/`: reservado para testes ponta a ponta, contendo documentação inicial.
 - `mobile/tests/`: estrutura reservada para futuros testes relacionados ao módulo mobile do backend.
 
+---
+
+## Testes
+
+| PR do Teste |
+|---|
+| [Implementação de notificações do feed por tags seguidas](https://github.com/ES2-UFPI/IAgroplant/pull/38) |
+| [Implementação de notificações de novas mensagens no chat](https://github.com/ES2-UFPI/IAgroplant/pull/39) |
+| [Implementação de notificações de novas oportunidades](https://github.com/ES2-UFPI/IAgroplant/pull/40) |
+| [Implementação de preferências de notificações](https://github.com/ES2-UFPI/IAgroplant/pull/41) |
+| [Implementação do domínio de oportunidades](https://github.com/ES2-UFPI/IAgroplant/pull/48) |
+| [Implementação do módulo de perfil](https://github.com/ES2-UFPI/IAgroplant/pull/51) |
+| [Implementação do módulo de notificações](https://github.com/ES2-UFPI/IAgroplant/pull/52) |
+| [Implementação do módulo de IA / diagnósticos](https://github.com/ES2-UFPI/IAgroplant/pull/55) |
+| [Implementação da pontuação individual de usuários](https://github.com/ES2-UFPI/IAgroplant/pull/60) |
+
+---
+
 ## Dependências
 
 As dependências necessárias para execução dos testes do backend estão listadas em `IAgroplant-back/requirements.txt`, incluindo `pytest` e `pytest-django`.
