@@ -273,7 +273,20 @@ A arquitetura do *IAgroplant* adota os padrões de projeto **Factory Method* e *
 *   *O Problema:* O Feed do aplicativo precisa instanciar e gerenciar publicações polimórficas com estruturas radicalmente diferentes: posts de texto comuns, posts de oportunidades de estágio e posts de diagnóstico de lavoura gerados por IA.
 *   *A Solução:* Adotamos o padrão para delegar a criação dos objetos de publicação. A fábrica decide dinamicamente as chaves e propriedades obrigatórias (como tags padrões, região e metadados) de cada tipo de post. Isso previne que a tela de composição de posts conheça os detalhes internos de construção de cada classe concreta de publicação.
 
-<img width="917" height="696" alt="Captura de tela 2026-07-09 140802" src="https://github.com/user-attachments/assets/a17a40d0-5c72-4ae6-98b3-0080412da26f" />
+No IAgroplant, o feed pode trabalhar com publicações de naturezas diferentes, como:
+- post comum;
+- post de diagnóstico;
+- post de oportunidade.
+
+Cada tipo de post possui campos e comportamentos próprios. Por exemplo, um post de diagnóstico precisa receber um selo de IA e um aviso técnico, enquanto um post de oportunidade recebe um selo de vaga. Para evitar que essa lógica ficasse espalhada pela tela do feed ou pela tela de criação de posts, foi criada uma estrutura de fábricas.
+
+A fábrica abstrata define a interface comum para criação de posts:
+
+```ts
+export abstract class PostFactory {
+  abstract create(data: Omit<BasePost, 'type' | 'badge'>): Post;
+}
+
 
 
 
