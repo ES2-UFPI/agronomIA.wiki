@@ -406,11 +406,11 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 
 | Integrante | Atividades desenvolvidas | Pontuação |
 | :--- | :--- | :---: |
-| Douglas Calvacante (Líder da Sprint) | Persistência do Chat II, indicadores e testes unitários. | 1,0 |
-| Lucas Almeida | Integração com a API de IA e histórico de diagnósticos. | 1,0 |
-| Jordanne Filho | Geolocalização e cadastro de vagas, banco de dados do módulo Oportunidades. | 1,0 |
-| Emmanuel Mendes | Push notifications, notificações in-app e central de alertas. | 1,0 |
-| João Felipe | Sistema de reputação, badges de verificação e isolamento de perfis. | 1,0 |
+| Douglas Calvacante (Líder da Sprint) | Persistência do Chat II, indicadores e testes unitários. | 0,9 |
+| Lucas Almeida | Integração com a API de IA e histórico de diagnósticos. | 1,2 |
+| Jordanne Filho | Geolocalização e cadastro de vagas, banco de dados do módulo Oportunidades. | 1,2 |
+| Emmanuel Mendes | Push notifications, notificações in-app e central de alertas. | 0,9 |
+| João Felipe | Sistema de reputação, badges de verificação e isolamento de perfis. | 0,8 |
 | **Total** | | **5,0** |
 
 ---
