@@ -318,7 +318,7 @@ A tela ou ViewModel apenas chama a fachada:
 <img width="911" height="243" alt="Captura de tela 2026-07-09 142555" src="https://github.com/user-attachments/assets/e0b4a7d2-1f82-4956-b524-c01bcf060aed" />
 
 No backend, também existe uma fachada para o diagnóstico:
-IAgroplant-back/domains/ai/application/facade/diagnostic_facade.py
+[`IAgroplant-back/domains/ai/application/facade/diagnostic_facade.py`](https://github.com/ES2-UFPI/IAgroplant/blob/dev/IAgroplant-project/IAgroplant-back/domains/ai/application/facade/diagnostic_facade.py)
 
 Ela recebe os bytes da imagem e a descrição, cria um objeto DiagnosticInput e delega a execução para o caso de uso DiagnoseUseCase:
 
