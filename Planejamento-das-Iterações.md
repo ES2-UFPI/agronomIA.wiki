@@ -303,6 +303,13 @@ Além disso, o padrão facilita a extensibilidade do sistema. Caso futuramente s
 *   *O Problema:* O pipeline de análise de pragas por inteligência artificial do Gemini envolve etapas complexas: compressão e validação da imagem capturada pela câmera, estruturação do prompt em formato agronômico específico, envio da requisição autenticada e parsing da resposta JSON em um objeto de recomendação amigável.
 *   *A Solução:* A DiagnosticFacade encapsula toda essa complexidade operacional sob um único método público simples: diagnose(image, description). A tela de diagnóstico do aplicativo consome o serviço da fachada sem precisar conhecer chaves de autenticação, APIs de IA ou conversores de dados.
 
+Para evitar que a tela de diagnóstico conheça todos esses detalhes, foi criada uma fachada que oferece um método simples para executar o diagnóstico.
+No frontend mobile, a fachada está localizada em:
+```text
+IAgroplant-Mobile/mobile/facade/DiagnosticFacade.ts
+
+
+
 ---
 
 # Testes
