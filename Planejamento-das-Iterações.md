@@ -265,7 +265,7 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 
 # Padrões de Projeto Utilizados
 
-A arquitetura do *IAgroplant* adota os padrões de projeto *Observer, **Factory Method* e *Facade* para resolver problemas concretos de comunicação, criação e encapsulamento de complexidade nos seus principais módulos.
+A arquitetura do *IAgroplant* adota os padrões de projeto **Factory Method* e *Facade* para resolver problemas concretos de comunicação, criação e encapsulamento de complexidade nos seus principais módulos.
 
 ---
 
