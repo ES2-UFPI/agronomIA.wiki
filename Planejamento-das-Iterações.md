@@ -220,6 +220,11 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 
 ---
 
+
+<img width="672" height="377" alt="Captura de tela 2026-07-09 071744" src="https://github.com/user-attachments/assets/2fccb312-7566-491e-9f58-57467f444bc0" />
+
+---
+
 ## Quebra das atividades principais
 
 ### Módulo Chat II — histórico persistido
