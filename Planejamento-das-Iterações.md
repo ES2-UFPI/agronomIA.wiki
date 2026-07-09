@@ -288,7 +288,14 @@ Cada fábrica concreta implementa o método create() de acordo com o tipo espec�
 
 <img width="906" height="685" alt="Captura de tela 2026-07-09 141714" src="https://github.com/user-attachments/assets/2785691e-5800-488c-a299-243ed4194171" />
 
+<img width="911" height="425" alt="Captura de tela 2026-07-09 141822" src="https://github.com/user-attachments/assets/1be77f92-8b87-4905-a102-2487ffc1786a" />
 
+Para que o código cliente não precise instanciar diretamente cada fábrica concreta, foi criado um registro que associa cada tipo de post à sua respectiva fábrica:
+
+<img width="916" height="320" alt="Captura de tela 2026-07-09 141900" src="https://github.com/user-attachments/assets/c7896d1d-e4c4-4f0c-8127-503508e76615" />
+
+A vantagem principal dessa implementação é a separação de responsabilidades. A tela de composição ou o feed não precisam conhecer os detalhes internos de criação de cada tipo de publicação. Eles apenas informam o tipo desejado, e a fábrica correta constrói o objeto.
+Além disso, o padrão facilita a extensibilidade do sistema. Caso futuramente seja necessário adicionar um novo tipo de post, como um post de evento ou alerta agrícola, basta criar uma nova fábrica concreta e registrá-la no registry, sem alterar a lógica principal do feed.
 
 ---
 
