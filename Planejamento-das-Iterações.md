@@ -306,7 +306,7 @@ Além disso, o padrão facilita a extensibilidade do sistema. Caso futuramente s
 Para evitar que a tela de diagnóstico conheça todos esses detalhes, foi criada uma fachada que oferece um método simples para executar o diagnóstico.
 No frontend mobile, o facade está localizada em:
 
-IAgroplant-Mobile/mobile/facade/DiagnosticFacade.ts
+[`IAgroplant-Mobile/mobile/facade/DiagnosticFacade.ts`](https://github.com/ES2-UFPI/IAgroplant/blob/dev/IAgroplant-project/IAgroplant-Mobile/mobile/facade/DiagnosticFacade.ts)
 
 Ela expõe o método diagnose(image, description):
 
