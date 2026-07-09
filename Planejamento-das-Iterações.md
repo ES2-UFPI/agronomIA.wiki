@@ -288,6 +288,28 @@ A arquitetura do *IAgroplant* adota os padrões de projeto *Observer, **Factory 
 
 ---
 
+# Testes
+
+O projeto **IAgroplant** possui uma estrutura inicial de testes automatizados focada principalmente no backend, com o objetivo de validar regras de negócio e reduzir regressões durante a evolução do sistema.
+
+No backend, os testes estão organizados no diretório `IAgroplant-back/tests/` e utilizam o framework `pytest`. A suíte atual está concentrada em testes unitários, localizados em `IAgroplant-back/tests/unit/`, cobrindo casos de uso importantes da aplicação, como autenticação, usuários, postagens, oportunidades, conexões, reputação, moderação, notificações, histórico de diagnósticos e chat.
+
+## Estrutura de Testes
+
+A estrutura de testes está separada por categorias:
+
+- `tests/unit/`: testes unitários das regras de negócio e casos de uso.
+- `tests/integration/`: reservado para testes de integração.
+- `tests/contract/`: reservado para testes de contrato.
+- `tests/e2e/`: reservado para testes ponta a ponta, contendo documentação inicial.
+- `mobile/tests/`: estrutura reservada para futuros testes relacionados ao módulo mobile do backend.
+
+## Dependências
+
+As dependências necessárias para execução dos testes do backend estão listadas em `IAgroplant-back/requirements.txt`, incluindo `pytest` e `pytest-django`.
+
+---
+
 ## Avaliação da Equipe
 
 Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), distribuídos pelo líder entre os 5 membros. 1,0 indica contribuição equivalente à esperada; valores abaixo/acima penalizam/bonificam.
