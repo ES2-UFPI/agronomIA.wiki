@@ -273,42 +273,6 @@ A arquitetura do *IAgroplant* adota os padrões de projeto **Factory Method* e *
 *   *O Problema:* O Feed do aplicativo precisa instanciar e gerenciar publicações polimórficas com estruturas radicalmente diferentes: posts de texto comuns, posts de oportunidades de estágio e posts de diagnóstico de lavoura gerados por IA.
 *   *A Solução:* Adotamos o padrão para delegar a criação dos objetos de publicação. A fábrica decide dinamicamente as chaves e propriedades obrigatórias (como tags padrões, região e metadados) de cada tipo de post. Isso previne que a tela de composição de posts conheça os detalhes internos de construção de cada classe concreta de publicação.
 
-# Padrões de Projeto
-
-## Factory Method
-
-O padrão **Factory Method** foi utilizado no módulo de **Feed** do aplicativo mobile para centralizar a criação dos diferentes tipos de publicações exibidas no sistema.
-
-No IAgroplant, o feed pode trabalhar com publicações de naturezas diferentes, como:
-
-- post comum;
-- post de diagnóstico;
-- post de oportunidade.
-
-Cada tipo de post possui campos e comportamentos próprios. Por exemplo, um post de diagnóstico precisa receber um selo de IA e um aviso técnico, enquanto um post de oportunidade recebe um selo de vaga. Para evitar que essa lógica ficasse espalhada pela tela do feed ou pela tela de criação de posts, foi criada uma estrutura de fábricas.
-
-A fábrica abstrata define a interface comum para criação de posts:
-
-```ts
-export abstract class PostFactory {
-  abstract create(data: Omit<BasePost, 'type' | 'badge'>): Post;
-}
-
-Cada fábrica concreta implementa o método create() de acordo com o tipo específico de publicação que precisa construir:
-
-<img width="917" height="696" alt="image" src="https://github.com/user-attachments/assets/53f92066-7f09-458d-a4d6-23eec79f0148" />
-
-<img width="908" height="420" alt="image" src="https://github.com/user-attachments/assets/f275eb29-0f6f-49a3-9eb7-01e225f75521" />
-
-Para que o código cliente não precise instanciar diretamente cada fábrica concreta, foi criado um registro que associa cada tipo de post à sua respectiva fábrica:
-
-<img width="907" height="335" alt="image" src="https://github.com/user-attachments/assets/9370ff11-a08a-4c6c-984a-01e9fec5376d" />
-
-A vantagem principal dessa implementação é a separação de responsabilidades. A tela de composição ou o feed não precisam conhecer os detalhes internos de criação de cada tipo de publicação. Eles apenas informam o tipo desejado, e a fábrica correta constrói o objeto.
-Além disso, o padrão facilita a extensibilidade do sistema. Caso futuramente seja necessário adicionar um novo tipo de post, como um post de evento ou alerta agrícola, basta criar uma nova fábrica concreta e registrá-la no registry, sem alterar a lógica principal do feed.
-
-
-
 ---
 
 ### 2. Facade (Módulo IA / Diagnóstico)
