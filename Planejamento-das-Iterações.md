@@ -308,6 +308,30 @@ No frontend mobile, a fachada está localizada em:
 
 IAgroplant-Mobile/mobile/facade/DiagnosticFacade.ts
 
+Ela expõe o método diagnose(image, description):
+
+<img width="911" height="682" alt="Captura de tela 2026-07-09 142507" src="https://github.com/user-attachments/assets/a1de345e-864b-4ba6-94a5-dee240dbefbe" />
+
+Essa classe esconde da tela a montagem manual do FormData. A interface do aplicativo não precisa saber como a imagem deve ser enviada, qual nome o arquivo terá ou como a descrição será anexada à requisição.
+A tela ou ViewModel apenas chama a fachada:
+
+<img width="911" height="243" alt="Captura de tela 2026-07-09 142555" src="https://github.com/user-attachments/assets/e0b4a7d2-1f82-4956-b524-c01bcf060aed" />
+
+No backend, também existe uma fachada para o diagnóstico:
+IAgroplant-back/domains/ai/application/facade/diagnostic_facade.py
+
+Ela recebe os bytes da imagem e a descrição, cria um objeto DiagnosticInput e delega a execução para o caso de uso DiagnoseUseCase:
+
+<img width="908" height="661" alt="Captura de tela 2026-07-09 142710" src="https://github.com/user-attachments/assets/5711d9a4-2b41-44c0-950c-d043ac396ead" />
+<img width="913" height="382" alt="Captura de tela 2026-07-09 142725" src="https://github.com/user-attachments/assets/310a844e-8a00-4fd9-abe3-9b51ccf30500" />
+
+Com isso, o controller não precisa conhecer os detalhes da criação do DTO nem da execução interna do caso de uso. Ele apenas instancia a fachada e chama o método diagnose.
+No controller, o uso fica assim:
+
+<img width="912" height="235" alt="Captura de tela 2026-07-09 142812" src="https://github.com/user-attachments/assets/765c932d-5537-45a6-934a-d30c024a8c62" />
+
+
+
 
 
 ---
