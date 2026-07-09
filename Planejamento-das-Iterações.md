@@ -341,6 +341,9 @@ A escolha do provedor de IA é feita por uma fábrica separada, localizada em:
 <img width="911" height="723" alt="Captura de tela 2026-07-09 143028" src="https://github.com/user-attachments/assets/09b42ba5-a8ea-4eb5-8d69-1046b84371e2" />
 Assim, a fachada recebe um repositório/provedor de IA já criado, sem precisar saber qual implementação concreta está sendo usada.
 
+O fluxo principal do diagnóstico fica assim:
+<img width="707" height="623" alt="Captura de tela 2026-07-09 145835" src="https://github.com/user-attachments/assets/b1783aba-c7c1-4b62-95cc-2f36a5557569" />
+
 A principal vantagem dessa implementação é o encapsulamento da complexidade. Dessa forma, o padrão Facade reduz o acoplamento entre as camadas, melhora a organização do código e facilita futuras mudanças no pipeline de diagnóstico, como trocar o formato da requisição, alterar o provedor de IA ou modificar a estrutura interna do caso de uso sem impactar diretamente a tela do aplicativo.
 
 ---
