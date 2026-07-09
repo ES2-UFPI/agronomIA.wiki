@@ -258,6 +258,31 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 
 ---
 
+# Padrões de Projeto Utilizados
+
+A arquitetura do *IAgroplant* adota os padrões de projeto *Observer, **Factory Method* e *Facade* para resolver problemas concretos de comunicação, criação e encapsulamento de complexidade nos seus principais módulos.
+
+---
+
+### 1. Observer (Módulo Auth)
+*   *O Problema:* Quando o usuário faz login ou troca de conta, múltiplos módulos precisam reagir (o Feed precisa recarregar, a central de Notificações precisa sincronizar o token e o Perfil precisa carregar os dados específicos da conta ativa). Sem o padrão, o módulo Auth precisaria chamar cada tela e serviço manualmente, criando acoplamento forte.
+*   *A Solução:* O módulo Auth atua como o Subject (sujeito observado). O contexto de autenticação propaga as atualizações de estado e as informações do usuário atual (CURRENT_MOCK_USER) aos demais serviços e telas observadores. Assim, os serviços de perfil e vagas assinam essas mudanças e recarregam os dados de forma reativa e independente.
+
+
+---
+
+### 2. Factory Method (Módulo Feed)
+*   *O Problema:* O Feed do aplicativo precisa instanciar e gerenciar publicações polimórficas com estruturas radicalmente diferentes: posts de texto comuns, posts de oportunidades de estágio e posts de diagnóstico de lavoura gerados por IA.
+*   *A Solução:* Adotamos o padrão para delegar a criação dos objetos de publicação. A fábrica decide dinamicamente as chaves e propriedades obrigatórias (como tags padrões, região e metadados) de cada tipo de post. Isso previne que a tela de composição de posts conheça os detalhes internos de construção de cada classe concreta de publicação.
+
+---
+
+### 3. Facade (Módulo IA / Diagnóstico)
+*   *O Problema:* O pipeline de análise de pragas por inteligência artificial do Gemini envolve etapas complexas: compressão e validação da imagem capturada pela câmera, estruturação do prompt em formato agronômico específico, envio da requisição autenticada e parsing da resposta JSON em um objeto de recomendação amigável.
+*   *A Solução:* A DiagnosticFacade encapsula toda essa complexidade operacional sob um único método público simples: diagnose(image, description). A tela de diagnóstico do aplicativo consome o serviço da fachada sem precisar conhecer chaves de autenticação, APIs de IA ou conversores de dados.
+
+---
+
 ## Avaliação da Equipe
 
 Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), distribuídos pelo líder entre os 5 membros. 1,0 indica contribuição equivalente à esperada; valores abaixo/acima penalizam/bonificam.
