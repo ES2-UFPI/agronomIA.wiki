@@ -282,6 +282,9 @@ Cada tipo de post possui campos e comportamentos próprios. Por exemplo, um post
 
 A fábrica abstrata define a interface comum para criação de posts:
 
+<img width="913" height="83" alt="Captura de tela 2026-07-09 141606" src="https://github.com/user-attachments/assets/7088ac60-28f2-4a66-8727-fd86d80774ca" />
+
+
 ---
 
 ### 2. Facade (Módulo IA / Diagnóstico)
