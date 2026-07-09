@@ -284,6 +284,11 @@ A fábrica abstrata define a interface comum para criação de posts:
 
 <img width="913" height="83" alt="Captura de tela 2026-07-09 141606" src="https://github.com/user-attachments/assets/7088ac60-28f2-4a66-8727-fd86d80774ca" />
 
+Cada fábrica concreta implementa o método create() de acordo com o tipo específico de publicação que precisa construir:
+
+<img width="906" height="685" alt="Captura de tela 2026-07-09 141714" src="https://github.com/user-attachments/assets/2785691e-5800-488c-a299-243ed4194171" />
+
+
 
 ---
 
