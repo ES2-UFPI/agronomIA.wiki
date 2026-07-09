@@ -310,21 +310,6 @@ As dependências necessárias para execução dos testes do backend estão lista
 
 ---
 
-## Avaliação da Equipe
-
-Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), distribuídos pelo líder entre os 5 membros. 1,0 indica contribuição equivalente à esperada; valores abaixo/acima penalizam/bonificam.
-
-| Integrante | Atividades desenvolvidas | Pontuação |
-| :--- | :--- | :---: |
-| Douglas Calvacante (Líder da Sprint) | Persistência do Chat II, indicadores e testes unitários. | 1,0 |
-| Lucas Almeida | Integração com a API de IA e histórico de diagnósticos. | 1,0 |
-| Jordanne Filho | Geolocalização e cadastro de vagas, banco de dados do módulo Oportunidades. | 1,0 |
-| Emmanuel Mendes | Push notifications, notificações in-app e central de alertas. | 1,0 |
-| João Felipe | Sistema de reputação, badges de verificação e isolamento de perfis. | 1,0 |
-| **Total** | | **5,0** |
-
----
-
 ## Sprint Review
 
 ### Planejado
@@ -352,3 +337,20 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 *   Reestruturação da pilha condicional de login no `AuthGate`.
 *   Inserção de filtro de IDs únicos no carregamento de posts.
 *   Reposicionamento simétrico dos botões flutuantes (Gemini na esquerda e criar vagas na direita).
+
+---
+
+## Avaliação da Equipe
+
+Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), distribuídos pelo líder entre os 5 membros. 1,0 indica contribuição equivalente à esperada; valores abaixo/acima penalizam/bonificam.
+
+| Integrante | Atividades desenvolvidas | Pontuação |
+| :--- | :--- | :---: |
+| Douglas Calvacante (Líder da Sprint) | Persistência do Chat II, indicadores e testes unitários. | 1,0 |
+| Lucas Almeida | Integração com a API de IA e histórico de diagnósticos. | 1,0 |
+| Jordanne Filho | Geolocalização e cadastro de vagas, banco de dados do módulo Oportunidades. | 1,0 |
+| Emmanuel Mendes | Push notifications, notificações in-app e central de alertas. | 1,0 |
+| João Felipe | Sistema de reputação, badges de verificação e isolamento de perfis. | 1,0 |
+| **Total** | | **5,0** |
+
+---
