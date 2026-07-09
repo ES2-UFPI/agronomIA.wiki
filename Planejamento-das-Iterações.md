@@ -330,9 +330,13 @@ No controller, o uso fica assim:
 
 <img width="912" height="235" alt="Captura de tela 2026-07-09 142812" src="https://github.com/user-attachments/assets/765c932d-5537-45a6-934a-d30c024a8c62" />
 
+A escolha do provedor de IA é feita por uma fábrica separada, localizada em:
+IAgroplant-back/domains/ai/infrastructure/composition/ai_factory.py
 
+<img width="911" height="723" alt="Captura de tela 2026-07-09 143028" src="https://github.com/user-attachments/assets/09b42ba5-a8ea-4eb5-8d69-1046b84371e2" />
+Assim, a fachada recebe um repositório/provedor de IA já criado, sem precisar saber qual implementação concreta está sendo usada.
 
-
+A principal vantagem dessa implementação é o encapsulamento da complexidade. Dessa forma, o padrão Facade reduz o acoplamento entre as camadas, melhora a organização do código e facilita futuras mudanças no pipeline de diagnóstico, como trocar o formato da requisição, alterar o provedor de IA ou modificar a estrutura interna do caso de uso sem impactar diretamente a tela do aplicativo.
 
 ---
 
