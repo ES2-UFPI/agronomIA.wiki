@@ -332,7 +332,7 @@ No controller, o uso fica assim:
 <img width="912" height="235" alt="Captura de tela 2026-07-09 142812" src="https://github.com/user-attachments/assets/765c932d-5537-45a6-934a-d30c024a8c62" />
 
 A escolha do provedor de IA é feita por uma fábrica separada, localizada em:
-IAgroplant-back/domains/ai/infrastructure/composition/ai_factory.py
+[`IAgroplant-back/domains/ai/infrastructure/composition/ai_factory.py`](https://github.com/ES2-UFPI/IAgroplant/blob/dev/IAgroplant-project/IAgroplant-back/domains/ai/infrastructure/composition/ai_factory.py)
 
 <img width="911" height="723" alt="Captura de tela 2026-07-09 143028" src="https://github.com/user-attachments/assets/09b42ba5-a8ea-4eb5-8d69-1046b84371e2" />
 Assim, a fachada recebe um repositório/provedor de IA já criado, sem precisar saber qual implementação concreta está sendo usada.
