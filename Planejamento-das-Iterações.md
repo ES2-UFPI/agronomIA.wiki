@@ -294,6 +294,10 @@ Para que o código cliente não precise instanciar diretamente cada fábrica con
 
 <img width="916" height="320" alt="Captura de tela 2026-07-09 141900" src="https://github.com/user-attachments/assets/c7896d1d-e4c4-4f0c-8127-503508e76615" />
 
+Com isso, o fluxo de criação de uma publicação fica simplificado:
+
+<img width="712" height="396" alt="Captura de tela 2026-07-09 145650" src="https://github.com/user-attachments/assets/53db8e61-52ed-48f3-b672-47b90c89c962" />
+
 A vantagem principal dessa implementação é a separação de responsabilidades. A tela de composição ou o feed não precisam conhecer os detalhes internos de criação de cada tipo de publicação. Eles apenas informam o tipo desejado, e a fábrica correta constrói o objeto.
 Além disso, o padrão facilita a extensibilidade do sistema. Caso futuramente seja necessário adicionar um novo tipo de post, como um post de evento ou alerta agrícola, basta criar uma nova fábrica concreta e registrá-la no registry, sem alterar a lógica principal do feed.
 
