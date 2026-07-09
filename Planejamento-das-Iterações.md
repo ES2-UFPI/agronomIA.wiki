@@ -273,6 +273,10 @@ A arquitetura do *IAgroplant* adota os padrões de projeto **Factory Method* e *
 *   *O Problema:* O Feed do aplicativo precisa instanciar e gerenciar publicações polimórficas com estruturas radicalmente diferentes: posts de texto comuns, posts de oportunidades de estágio e posts de diagnóstico de lavoura gerados por IA.
 *   *A Solução:* Adotamos o padrão para delegar a criação dos objetos de publicação. A fábrica decide dinamicamente as chaves e propriedades obrigatórias (como tags padrões, região e metadados) de cada tipo de post. Isso previne que a tela de composição de posts conheça os detalhes internos de construção de cada classe concreta de publicação.
 
+<img width="917" height="696" alt="Captura de tela 2026-07-09 140802" src="https://github.com/user-attachments/assets/a17a40d0-5c72-4ae6-98b3-0080412da26f" />
+
+
+
 ---
 
 ### 2. Facade (Módulo IA / Diagnóstico)
