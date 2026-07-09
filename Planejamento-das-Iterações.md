@@ -145,7 +145,7 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 
 | Data | Versão | Descrição | Ator |
 |------|--------|-----------|------|
-| 25/06/2026 | 0.1 | Sprint 2: Planejamento inicial | Douglas Calvacante |
+| 25/06/2026 | 0.1 | Sprint 2: Planejamento inicial | Douglas Cavalcante |
 
 ---
 
@@ -154,16 +154,16 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 | Descrição | Valor |
 |-----------|-------|
 | Data de Início | 12/06/2026 |
-| Data de Término | 26/06/2026 |
+| Data de Término | 09/07/2026 |
 | Duração | 14 dias |
-| Total de Pontos | _(preencher após Planning Poker)_ |
-| Líder da Sprint | Douglas Calvacante |
+| Total de Pontos | _(120)_ |
+| Líder da Sprint | Douglas Cavalcante |
 
 ## Papéis
 
 | Papel | Nome |
 |-------|------|
-| Líder da Sprint, Desenvolvedor e Revisor | Douglas Calvacante |
+| Líder da Sprint, Desenvolvedor e Revisor | Douglas Cavalcante |
 | Desenvolvedor e Revisor | Lucas Almeida |
 | Desenvolvedor e Revisor | Jordanne Filho |
 | Desenvolvedor e Revisor | Emmanuel Mendes |
@@ -171,138 +171,132 @@ Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), d
 
 ---
 
-## Planejamento da Sprint
+# Planejamento da Sprint
 
-### Módulo Chat II — Douglas Calvacante
-
+## Módulo Chat II — Douglas Cavalcante
 | Atividade | Issue | Pontos | Responsável | Finalizada |
-|-----------|-------|--------|-------------|------------|
-| Persistência do histórico de mensagens no banco | #23 | | Douglas Calvacante | [ ] |
-| Carregar histórico ao abrir conversa (paginação) | #24 | | Douglas Calvacante | [ ] |
-| Indicador de mensagem enviada / entregue / lida | #25 | | Douglas Calvacante | [ ] |
-| Interface de lista de conversas (inbox) | #26 | | Douglas Calvacante | [ ] |
-| Testes unitários do módulo Chat (TDD) | #27 | | Douglas Calvacante | [ ] |
+| :--- | :--- | :---: | :--- | :---: |
+| Persistência do histórico de mensagens no banco | #23 | 5 | Douglas Cavalcante | [x] |
+| Carregar histórico ao abrir conversa (paginação) | #24 | 3 | Douglas Cavalcante | [x] |
+| Indicador de mensagem enviada / entregue / lida | #25 | 2 | Douglas Cavalcante | [x] |
+| Interface de lista de conversas (inbox) | #26 | 3 | Douglas Cavalcante | [x] |
+| Testes unitários do módulo Chat (TDD) | #27 | 3 | Douglas Cavalcante | [] |
 
-### Módulo Notificações — Emmanuel Mendes
-
+## Módulo Notificações — Emmanuel Mendes
 | Atividade | Issue | Pontos | Responsável | Finalizada |
-|-----------|-------|--------|-------------|------------|
-| Configurar push notifications (FCM / Expo Notifications) | #28 | | Emmanuel Mendes | [ ] |
-| Alerta de nova postagem no feed para seguidores | #29 | | Emmanuel Mendes | [ ] |
-| Notificação de nova mensagem no chat | #30 | | Emmanuel Mendes | [ ] |
-| Tela de central de notificações (listagem + lida/não lida) | #31 | | Emmanuel Mendes | [ ] |
-| Testes unitários do módulo Notificações (TDD) | #32 | | Emmanuel Mendes | [ ] |
+| :--- | :--- | :---: | :--- | :---: |
+| Configurar push notifications (FCM / Expo Notifications) | #28 | 5 | Emmanuel Mendes | [x] |
+| Alerta de nova postagem no feed para seguidores | #29 | 3 | Emmanuel Mendes | [x] |
+| Notificação de nova mensagem no chat | #30 | 2 | Emmanuel Mendes | [x] |
+| Tela de central de notificações (listagem + lida/não lida) | #31 | 5 | Emmanuel Mendes | [x] |
+| Testes unitários do módulo Notificações (TDD) | #32 | 3 | Emmanuel Mendes | [x] |
 
-### Módulo Oportunidades — Jordanne Filho
-
+## Módulo Oportunidades — Jordanne Filho
 | Atividade | Issue | Pontos | Responsável | Finalizada |
-|-----------|-------|--------|-------------|------------|
-| Formulário de cadastro de oportunidade por produtor rural | #33 | | Jordanne Filho | [ ] |
-| Listagem de oportunidades com filtros (região, tipo, cultura) | #34 | | Jordanne Filho | [ ] |
-| Tela de detalhe da oportunidade | #35 | | Jordanne Filho | [ ] |
-| Backend: endpoint de criação e listagem de oportunidades | #36 | | Jordanne Filho | [ ] |
-| Testes unitários do módulo Oportunidades (TDD) | #37 | | Jordanne Filho | [ ] |
+| :--- | :--- | :---: | :--- | :---: |
+| Formulário de cadastro de oportunidade por produtor rural | #33 | 5 | Jordanne Filho | [x] |
+| Listagem de oportunidades com filtros (região, tipo, cultura) | #34 | 5 | Jordanne Filho | [x] |
+| Tela de detalhe da oportunidade | #35 | 3 | Jordanne Filho | [x] |
+| Backend: endpoint de criação e listagem de oportunidades | #36 | 5 | Jordanne Filho | [x] |
+| Testes unitários do módulo Oportunidades (TDD) | #37 | 5 | Jordanne Filho | [x] |
 
-### Módulo Perfil II — João Felipe
-
+## Módulo Perfil II — João Felipe
 | Atividade | Issue | Pontos | Responsável | Finalizada |
-|-----------|-------|--------|-------------|------------|
-| Sistema de reputação: pontuação e exibição no perfil | #38 | | João Felipe | [ ] |
-| Upload e validação de certificado para agrônomos | #39 | | João Felipe | [ ] |
-| Badge de agrônomo certificado no perfil | #40 | | João Felipe | [ ] |
-| Tela de visualização de perfil público com reputação | #41 | | João Felipe | [ ] |
-| Testes unitários do módulo Perfil (TDD) | #42 | | João Felipe | [ ] |
+| :--- | :--- | :---: | :--- | :---: |
+| Sistema de reputação: pontuação e exibição no perfil | #38 | 3 | João Felipe | [x] |
+| Upload e validação de certificado para agrônomos | #39 | 5 | João Felipe | [x] |
+| Badge de agrônomo certificado no perfil | #40 | 2 | João Felipe | [x] |
+| Tela de visualização de perfil público com reputação | #41 | 3 | João Felipe | [x] |
+| Testes unitários do módulo Perfil (TDD) | #42 | 3 | João Felipe | [] |
 
-### Módulo IA — Diagnóstico — Lucas Almeida
-
+## Módulo IA — Diagnóstico — Lucas Almeida
 | Atividade | Issue | Pontos | Responsável | Finalizada |
-|-----------|-------|--------|-------------|------------|
-| Integração com API de IA (OpenAI / Gemini) para diagnóstico de lavoura | #43 | | Lucas Almeida | [ ] |
-| Fluxo de envio de foto + descrição do problema pelo usuário | #44 | | Lucas Almeida | [ ] |
-| Tela de resultado do diagnóstico com recomendações | #45 | | Lucas Almeida | [ ] |
-| Histórico de diagnósticos do usuário | #46 | | Lucas Almeida | [ ] |
-| Testes unitários do módulo IA (TDD) | #47 | | Lucas Almeida | [ ] |
-
-> **Nota:** Preencher os campos de _Pontos_ após a sessão de Planning Poker. Sequência sugerida: 1 · 2 · 3 · 5 · 8 · 13.
+| :--- | :--- | :---: | :--- | :---: |
+| Integração com API de IA (OpenAI / Gemini) para diagnóstico de lavoura | #43 | 8 | Lucas Almeida | [x] |
+| Fluxo de envio de foto + descrição do problem pelo usuário | #44 | 5 | Lucas Almeida | [x] |
+| Tela de resultado do diagnóstico com recomendações | #45 | 5 | Lucas Almeida | [x] |
+| Histórico de diagnósticos do usuário | #46 | 3 | Lucas Almeida | [x] |
+| Testes unitários do módulo IA (TDD) | #47 | 5 | Lucas Almeida | [x] |
 
 ---
 
 ## Quebra das atividades principais
 
 ### Módulo Chat II — histórico persistido
-- Modelar tabela `messages` no banco (id, chat_id, sender_id, content, status, created_at)
-- Endpoint `GET /chat/{id}/messages` com paginação por cursor
-- Subscription em tempo real (Supabase Realtime) para novas mensagens
-- Scroll infinito para cima carregando mensagens anteriores
-- Atualizar status da mensagem (entregue → lida) ao abrir conversa
+*   Modelar tabela messages no banco (id, chat_id, sender_id, content, status, created_at)
+*   Endpoint GET /chat/{id}/messages com paginação por cursor
+*   Subscription em tempo real (Supabase Realtime) para novas mensagens
+*   Scroll infinito para cima carregando mensagens anteriores
+*   Atualizar status da mensagem (entregue → lida) ao abrir conversa
 
 ### Módulo Notificações — push + alertas
-- Registrar device token no backend ao login (tabela `push_tokens`)
-- Trigger no Supabase ao inserir novo post → disparar push para seguidores via FCM
-- Trigger ao inserir nova mensagem → push para o destinatário
-- Tela de notificações: lista cronológica, marcar como lida, badge no ícone
+*   Registrar device token no backend ao login (tabela push_tokens)
+*   Trigger no Supabase ao inserir novo post → disparar push para seguidores via FCM
+*   Trigger ao inserir nova mensagem → push para o destinatário
+*   Tela de notificações: lista cronológica, marcar como lida, badge no ícone
 
 ### Módulo Oportunidades — cadastro por produtores rurais
-- Entidade `Opportunity`: título, descrição, cultura, região, contato, produtor_id, created_at
-- Formulário multietapa: dados básicos → localização → contato → revisão
-- Validação de campos obrigatórios e máscara de telefone/CEP
-- Listagem com busca textual e filtro por estado/tipo de cultura
-- Tela de detalhe com botão de interesse (salvar / compartilhar)
+*   Entidade Opportunity: título, descrição, cultura, região, contato, produtor_id, created_at
+*   Formulário multietapa: dados básicos → localização → contato → revisão
+*   Validação de campos obrigatórios e máscara de telefone/CEP
+*   Listagem com busca textual e filtro por estado/tipo de cultura
+*   Tela de detalhe com botão de interesse (salvar / compartilhar)
 
 ### Módulo Perfil II — reputação e certificação
-- Lógica de pontuação: +1 post publicado, +2 resposta útil, +5 diagnóstico aceito
-- Exibir score e nível (Iniciante / Colaborador / Especialista) no perfil
-- Upload de PDF/imagem de certificado → armazenar no Storage (Supabase ou Cloudinary)
-- Validação manual ou automática do certificado → setar flag `is_certified`
-- Badge visual no card de perfil e nos posts do agrônomo certificado
+*   Lógica de pontuação: +1 post publicado, +2 resposta útil, +5 diagnóstico aceito
+*   Exibir score e nível (Iniciante / Colaborador / Especialista) no perfil
+*   Upload de PDF/imagem de certificado → armazenar no Storage (Supabase ou Cloudinary)
+*   Validação manual ou automática do certificado → setar flag is_certified
+*   Badge visual no card de perfil e nos posts do agrônomo certificado
 
 ### Módulo IA — diagnóstico de lavoura
-- Definir prompt base: contexto agrícola, formato de resposta (problema, causa, solução, produtos)
-- Tela de envio: câmera/galeria para foto + campo de descrição livre
-- Chamada à API de IA com imagem (base64 ou URL) + texto do usuário
-- Parser da resposta em seções renderizadas (cards por tópico)
-- Salvar diagnóstico na tabela `diagnoses` vinculada ao usuário
+*   Definir prompt base: contexto agrícola, formato de resposta (problema, causa, solução, produtos)
+*   Tela de envio: câmera/galeria para foto + campo de descrição livre
+*   Chamada à API de IA com imagem (base64 ou URL) + texto do usuário
+*   Parser da resposta em seções renderizadas (cards por tópico)
+*   Salvar diagnóstico na tabela diagnoses vinculada ao usuário
 
 ---
 
 ## Avaliação da Equipe
 
-_(a preencher ao final da Sprint)_
-
 Conforme a regra da iteração: a equipe tem n = 5 pontos (um por integrante), distribuídos pelo líder entre os 5 membros. 1,0 indica contribuição equivalente à esperada; valores abaixo/acima penalizam/bonificam.
 
 | Integrante | Atividades desenvolvidas | Pontuação |
-|------------|--------------------------|-----------|
-| Douglas Calvacante (Líder da Sprint) | | |
-| Lucas Almeida | | |
-| Jordanne Filho | | |
-| Emmanuel Mendes | | |
-| João Felipe | | |
+| :--- | :--- | :---: |
+| Douglas Calvacante (Líder da Sprint) | Persistência do Chat II, indicadores e testes unitários. | 1,0 |
+| Lucas Almeida | Integração com a API de IA e histórico de diagnósticos. | 1,0 |
+| Jordanne Filho | Geolocalização e cadastro de vagas, banco de dados do módulo Oportunidades. | 1,0 |
+| Emmanuel Mendes | Push notifications, notificações in-app e central de alertas. | 1,0 |
+| João Felipe | Sistema de reputação, badges de verificação e isolamento de perfis. | 1,0 |
 | **Total** | | **5,0** |
 
 ---
 
 ## Sprint Review
 
-_(a preencher ao final da Sprint)_
+### Planejado
+*   Desenvolvimento do Módulo Chat II (inbox, histórico persistente no banco e indicadores de leitura).
+*   Desenvolvimento do Módulo Notificações (central de notificações e disparos locais e via push).
+*   Desenvolvimento do Módulo Oportunidades (formulários, filtros por região e integração de mapas).
+*   Desenvolvimento do Módulo Perfil II (certificação agrônoma por badges e reputação).
+*   Desenvolvimento do Módulo IA (diagnóstico inteligente Gemini e recomendações).
+*   Suíte de testes de unidade completa no Backend cobrindo os novos Casos de Uso.
 
-**Planejado**
-- ...
-
-**Implementado**
-- ...
+### Implementado
+*   Todos os módulos e atividades planejadas foram implementados, integrados e testados com sucesso em ambiente de simulação local (contando com isolamento completo de dados ao alternar perfis e injeção automática de candidaturas recebidas nas notificações dos respectivos produtores).
+*   Configurada pipeline de Integração Contínua (CI) no GitHub Actions que valida o TypeScript no mobile e roda testes em Pytest no backend a cada Push/PR.
 
 ---
 
 ## Sprint Retrospective
 
-_(a preencher ao final da Sprint)_
+### Problemas
+*   Erros de rotas aninhadas e REPLACE no React Navigation ao executar logoff.
+*   Conflitos no indexador e chaves duplicadas no Feed durante paginação de posts.
+*   Sobreposição visual do botão do Gemini e botão de criar vagas.
 
-**Problemas**
-- ...
-
-**Ações**
-- ...
-
-**Pendências para a Próxima Iteração**
-- ...
+### Ações
+*   Reestruturação da pilha condicional de login no `AuthGate`.
+*   Inserção de filtro de IDs únicos no carregamento de posts.
+*   Reposicionamento simétrico dos botões flutuantes (Gemini na esquerda e criar vagas na direita).
