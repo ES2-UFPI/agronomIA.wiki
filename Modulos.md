@@ -688,7 +688,7 @@ O ambiente já inicia pronto para utilização.
 
 Responsável por receber a imagem, processar através da IA e persistir o resultado.
 
-```Mermaid
+```mermaid
 sequenceDiagram
 
 actor Usuario
