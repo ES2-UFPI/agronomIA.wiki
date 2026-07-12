@@ -737,7 +737,7 @@ Mobile-->>Usuario: Exibe resultado
 # Fluxo 2 — Consultar Histórico de Diagnósticos
 
 Responsável por recuperar todos os diagnósticos realizados pelo usuário autenticado.
-```Mermaid
+```mermaid
 sequenceDiagram
 
 actor Usuario
@@ -773,7 +773,7 @@ Mobile-->>Usuario: Exibe histórico
 
 Responsável pela remoção de um diagnóstico pertencente ao usuário.
 
-```Mermaid
+```mermaid
 sequenceDiagram
 
 actor Usuario
@@ -817,7 +817,7 @@ Todos os casos de uso dependem da abstração `DiagnosticRepository`, seguindo o
 
 
 # Fluxo completo do módulo IA Diagnóstico.
-```Mermaid
+```mermaid
 sequenceDiagram
 
 actor Usuario
