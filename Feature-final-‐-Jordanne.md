@@ -151,7 +151,7 @@ Os Pull Requests utilizaram as palavras-chave do GitHub (`Refs`, `Closes`) e o v
 
 `[ INSERIR PRINT: issue #63 — checklist 6/6 ]`
 
-**Print sugerido aqui:** um dos Pull Requests (ex: #65) mostrando a seção "Development" da barra lateral linkada à issue correspondente.
+
 
 `[ INSERIR PRINT: PR #65 — vínculo com issue na barra lateral ]`
 
