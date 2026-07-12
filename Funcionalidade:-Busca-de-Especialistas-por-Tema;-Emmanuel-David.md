@@ -158,4 +158,4 @@ com o celular conectado **na mesma rede Wi-Fi** da máquina rodando o backend.
 
 ## Vídeo de demonstração
 
-[link do vídeo aqui]
+[https://drive.google.com/file/d/1EQZVocgOB-tWh6gQFrBsSZDUwNI2NXWh/view?usp=drive_link]
