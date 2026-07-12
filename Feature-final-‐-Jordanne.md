@@ -147,7 +147,7 @@ test: adiciona teste de filtragem por tag em ListPostsUseCase (#64)
 
 Os Pull Requests utilizaram as palavras-chave do GitHub (`Refs`, `Closes`) e o vínculo manual na seção **Development** da barra lateral, garantindo o link entre PR ↔ Issue mesmo quando o merge não ocorria diretamente na branch *default* do repositório.
 
-**Print sugerido aqui:** issue #63 mostrando o checklist de sub-issues concluído (`6/6`), com os links de cada uma.
+
 
 `[ INSERIR PRINT: issue #63 — checklist 6/6 ]`
 
