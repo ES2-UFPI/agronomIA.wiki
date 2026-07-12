@@ -3,7 +3,7 @@
 <blockquote>
 <p><strong>User Story #2:</strong> Como agrônomo, quero filtrar posts por #tag de cultura ou praga específica.</p>
 </blockquote>
-<p>Esta página documenta o processo de desenvolvimento da funcionalidade de filtragem de posts por hashtags, seguindo TDD, uso de issues e Integração Contínua, conforme metodologia adotada na disciplina de Engenharia de Software II.</p>
+<p>Esta página documenta o processo de desenvolvimento da funcionalidade de filtragem de posts por hashtags conforme metodologia adotada na disciplina de Engenharia de Software II.</p>
 <hr>
 <h2>1. Visão Geral</h2>
 <p>A funcionalidade permite que o usuário filtre postagens por tags (ex: <code>#soja</code>, <code>#irrigação</code>), tanto clicando diretamente em uma hashtag exibida no feed quanto pela barra de categorias. A filtragem funciona tanto no repositório de produção (Supabase) quanto no repositório mock local, garantindo funcionamento offline.</p>
