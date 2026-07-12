@@ -440,17 +440,29 @@ classDiagram
 
 ### Fluxo de Diagnóstico
 
-```
-Usuário tira foto / descreve problema
-  → DiagnosticView.onSubmit(image, description)
-  → DiagnosticFacade.diagnose(image, description)
-      → ImageProcessor.compress(image)
-      → _buildPrompt(processed, description)
-      → AIApiClient.send(prompt)          ← HTTPS para OpenAI / Gemini
-      ← resposta bruta
-      → ResponseFormatter.format(raw)
-  ← DiagnosticResult { patogeno, severidade, manejo }
-  → DiagnosticView exibe resultado + aviso de laudo técnico
+```mermaid
+sequenceDiagram
+    actor U as Usuário
+    participant V as DiagnosticView
+    participant F as DiagnosticFacade
+    participant IP as ImageProcessor
+    participant AI as AIApiClient
+    participant RF as ResponseFormatter
+    participant API as OpenAI / Gemini
+
+    U->>V: tira foto / descreve problema
+    V->>F: diagnose(image, description)
+    F->>IP: compress(image)
+    IP-->>F: processed
+    F->>F: _buildPrompt(processed, description)
+    F->>AI: send(prompt)
+    AI->>API: HTTPS request
+    API-->>AI: resposta bruta
+    AI-->>F: resposta bruta
+    F->>RF: format(raw)
+    RF-->>F: DiagnosticResult { patogeno, severidade, manejo }
+    F-->>V: DiagnosticResult
+    V-->>U: exibe resultado + aviso de laudo técnico
 ```
 ### Persistência dos Diagnósticos
 
