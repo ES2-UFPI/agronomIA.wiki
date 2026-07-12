@@ -452,8 +452,455 @@ Usuário tira foto / descreve problema
   ← DiagnosticResult { patogeno, severidade, manejo }
   → DiagnosticView exibe resultado + aviso de laudo técnico
 ```
+### Persistência dos Diagnósticos
+
+O módulo de diagnóstico possui persistência própria para armazenar o histórico das análises realizadas pelos usuários.
+
+Cada diagnóstico gerado pela IA é salvo associado ao usuário autenticado, permitindo consultas futuras através da funcionalidade "Meus Diagnósticos".
+
+A persistência segue uma arquitetura baseada em camadas, mantendo o domínio independente da tecnologia de banco utilizada.
+
+Arquitetura de Persistência
+
+O fluxo de armazenamento segue:
+```
+Mobile
+  |
+  | POST /api/diagnostic
+  |
+DiagnosticController
+  |
+  v
+DiagnosticFacade
+  |
+  v
+DiagnoseUseCase
+  |
+  v
+DiagnosticRepository
+  |
+  v
+PostgreSQL
+``` 
+### Entidade Diagnostic
+
+Representa um diagnóstico realizado pelo usuário.
+
+```bash
+@dataclass
+class Diagnosis:
+
+    id: Optional[int]
+
+    user_id: str
+
+    image_path: str
+
+    description: str
+
+    pathogen: str
+
+    severity: str
+
+    management: str
+
+    created_at: Optional[datetime]
+```
+Responsabilidades:
+
+| Campo       | Descrição                            |
+| ----------- | ------------------------------------ |
+| id          | Identificador único do diagnóstico   |
+| user_id     | Usuário responsável pelo diagnóstico |
+| image_path  | Caminho da imagem analisada          |
+| description | Descrição enviada pelo usuário       |
+| pathogen    | Patógeno identificado pela IA        |
+| severity    | Grau de severidade                   |
+| management  | Manejo recomendado                   |
+| created_at  | Data do diagnóstico                  |
+
+## Operações Disponíveis
+### Salvar diagnóstico
+
+Após a análise da IA, o resultado é persistido:
+```
+Usuário envia imagem
+        |
+        v
+IA processa diagnóstico
+        |
+        v
+ResponseFormatter gera DiagnosticResult
+        |
+        v
+DiagnosticRepository.save()
+        |
+        v
+Banco PostgreSQL
+``` 
+
+Exemplo:
+```bash
+POST /api/diagnostic
+```
+Resultado:
+```bash
+{
+ "pathogen": "Ferrugem Asiática",
+ "severity": "Alta",
+ "management": "Aplicação de fungicida recomendado"
+}
+```
+Após o retorno, o registro é armazenado para consulta futura.
+
+## Listar histórico
+
+Permite recuperar todos os diagnósticos realizados pelo usuário autenticado.
+
+Endpoint:
+```bash
+GET /api/diagnostics/history
+```
+Fluxo:
+```
+Tela Meus Diagnósticos
+          |
+          v
+DiagnosticService
+          |
+          v
+GetMyDiagnosticHistoryUseCase
+          |
+          v
+DiagnosticRepository.findByUser()
+          |
+          v
+PostgreSQL
+```
+Retorno:
+
+```bash
+[
+ {
+   "id":1,
+   "pathogen":"Ferrugem",
+   "severity":"Média",
+   "created_at":"2026-07-11"
+ }
+]
+```
+## Excluir diagnóstico
+
+O usuário pode remover diagnósticos antigos.
+
+Endpoint:
+
+```bash
+Usuário confirma exclusão
+          |
+          v
+DeleteDiagnosticUseCase
+          |
+          v
+DiagnosticRepository.delete()
+          |
+          v
+Banco remove registro
+```
+# Padrão Repository
+
+A persistência utiliza o padrão Repository.
+
+O domínio conhece apenas uma abstração:
+```bash
+DiagnosticRepository
+```
+e não depende diretamente do PostgreSQL.
+
+Exemplo:
+```bash
+class DiagnosticRepository:
+
+    def save(self, diagnosis):
+        pass
+
+    def find_by_user(self, user_id):
+        pass
+
+    def delete(self, id):
+        pass
+```
+A implementação concreta pode ser alterada:
+```
+DiagnosticRepository
+        |
+        |
+        +---- PostgreSQLRepository
+        |
+        +---- SupabaseRepository
+        |
+        +---- MongoRepository
+```
+
+Essa abordagem permite trocar a tecnologia de armazenamento futuramente sem alterar os casos de uso
+
+# Inicialização automática do Banco
+
+O projeto utiliza um docker-entrypoint.sh para automatizar a preparação do ambiente.
+
+Ao executar:
+```bash
+docker compose up --build
+```
+o container realiza automaticamente:
+```
+Container iniciado
+
+        |
+        v
+
+Instala dependências
+
+        |
+        v
+
+Executa migrations Django
+
+        |
+        v
+
+Cria tabelas necessárias
+
+        |
+        v
+
+Inicia servidor Django
+```
+Dessa forma, novos desenvolvedores não precisam executar manualmente:
+```bash
+docker exec django_backend python manage.py makemigrations
+
+docker exec django_backend python manage.py migrate
+```
+O ambiente já inicia pronto para utilização.
+
+# Fluxo 1 — Criar Diagnóstico com IA
+
+Responsável por receber a imagem, processar através da IA e persistir o resultado.
+
+```Mermaid
+sequenceDiagram
+
+actor Usuario
+
+participant Mobile
+participant DiagnosticController
+participant DiagnosticFacade
+participant ImageProcessor
+participant AIProvider
+participant ResponseFormatter
+participant DiagnoseUseCase
+participant DiagnosticRepository
+participant PostgreSQL
+
+
+Usuario->>Mobile: Envia imagem + descrição
+
+Mobile->>DiagnosticController: POST /api/diagnostic
+
+DiagnosticController->>DiagnosticFacade: diagnose(image, description)
+
+DiagnosticFacade->>ImageProcessor: Validar e processar imagem
+
+ImageProcessor-->>DiagnosticFacade: Imagem processada
+
+DiagnosticFacade->>AIProvider: Enviar imagem + prompt
+
+AIProvider-->>DiagnosticFacade: Retorna análise da IA
+
+DiagnosticFacade->>ResponseFormatter: Converter resposta
+
+ResponseFormatter-->>DiagnosticFacade: DiagnosticResult
+
+DiagnosticFacade-->>DiagnoseUseCase: Resultado estruturado
+
+DiagnoseUseCase->>DiagnosticRepository: save(diagnosis)
+
+DiagnosticRepository->>PostgreSQL: INSERT diagnóstico
+
+PostgreSQL-->>DiagnosticRepository: Registro criado
+
+DiagnosticRepository-->>Mobile: Retorna diagnóstico salvo
+
+Mobile-->>Usuario: Exibe resultado
+```
+# Fluxo 2 — Consultar Histórico de Diagnósticos
+
+Responsável por recuperar todos os diagnósticos realizados pelo usuário autenticado.
+```Mermaid
+sequenceDiagram
+
+actor Usuario
+
+participant Mobile
+participant DiagnosticController
+participant GetMyDiagnosticHistoryUseCase
+participant DiagnosticRepository
+participant PostgreSQL
+
+
+Usuario->>Mobile: Acessa "Meus Diagnósticos"
+
+Mobile->>DiagnosticController: GET /api/diagnostics/history
+
+DiagnosticController->>GetMyDiagnosticHistoryUseCase: execute(user_id)
+
+GetMyDiagnosticHistoryUseCase->>DiagnosticRepository: findByUser(user_id)
+
+DiagnosticRepository->>PostgreSQL: SELECT diagnósticos
+
+PostgreSQL-->>DiagnosticRepository: Lista de registros
+
+DiagnosticRepository-->>GetMyDiagnosticHistoryUseCase: DiagnosticRecord[]
+
+GetMyDiagnosticHistoryUseCase-->>DiagnosticController: Histórico
+
+DiagnosticController-->>Mobile: Lista de diagnósticos
+
+Mobile-->>Usuario: Exibe histórico
+```
+# Fluxo 3 — Excluir Diagnóstico
+
+Responsável pela remoção de um diagnóstico pertencente ao usuário.
+
+```Mermaid
+sequenceDiagram
+
+actor Usuario
+
+participant Mobile
+participant DiagnosticController
+participant DeleteDiagnosticUseCase
+participant DiagnosticRepository
+participant PostgreSQL
+
+
+Usuario->>Mobile: Solicita exclusão
+
+Mobile->>DiagnosticController: DELETE /api/diagnostics/{id}
+
+DiagnosticController->>DeleteDiagnosticUseCase: execute(id,user_id)
+
+DeleteDiagnosticUseCase->>DiagnosticRepository: delete(id,user_id)
+
+DiagnosticRepository->>PostgreSQL: DELETE diagnóstico
+
+PostgreSQL-->>DiagnosticRepository: Confirma remoção
+
+DiagnosticRepository-->>DeleteDiagnosticUseCase: Sucesso
+
+DeleteDiagnosticUseCase-->>DiagnosticController: Operação concluída
+
+DiagnosticController-->>Mobile: HTTP 204 No Content
+
+Mobile-->>Usuario: Atualiza lista
+```
+### Observação Arquitetural
+
+O módulo separa as responsabilidades através de casos de uso independentes:
+
+- `DiagnoseUseCase`: responsável pela criação de novos diagnósticos utilizando IA.
+- `GetMyDiagnosticHistoryUseCase`: responsável pela consulta do histórico do usuário.
+- `DeleteDiagnosticUseCase`: responsável pela remoção de diagnósticos.
+
+Todos os casos de uso dependem da abstração `DiagnosticRepository`, seguindo o princípio de inversão de dependência (Dependency Inversion Principle), permitindo substituir a implementação de persistência sem alterar as regras de negócio.
+
+
+# Fluxo completo do módulo IA Diagnóstico.
+```Mermaid
+sequenceDiagram
+
+actor Usuario
+
+participant Mobile
+participant DiagnosticController
+participant DiagnosticFacade
+participant DiagnoseUseCase
+participant DiagnosticRepository
+participant PostgreSQL
+participant AIProvider
+
+
+%% ============================
+%% CRIAÇÃO DO DIAGNÓSTICO
+%% ============================
+
+Usuario->>Mobile: Envia imagem + descrição
+
+Mobile->>DiagnosticController: POST /api/diagnostic
+
+DiagnosticController->>DiagnosticFacade: diagnose(image, description)
+
+DiagnosticFacade->>ImageProcessor: Processar imagem
+
+ImageProcessor-->>DiagnosticFacade: Imagem otimizada
+
+DiagnosticFacade->>AIProvider: Solicitar análise IA
+
+AIProvider-->>DiagnosticFacade: Resultado bruto
+
+DiagnosticFacade->>ResponseFormatter: Formatar resposta
+
+ResponseFormatter-->>DiagnoseUseCase: DiagnosticResult
+
+DiagnoseUseCase->>DiagnosticRepository: save(diagnosis)
+
+DiagnosticRepository->>PostgreSQL: INSERT diagnóstico
+
+PostgreSQL-->>DiagnosticRepository: Registro salvo
+
+DiagnosticRepository-->>Mobile: Retorna diagnóstico
+
+
+%% ============================
+%% CONSULTAR HISTÓRICO
+%% ============================
+
+Usuario->>Mobile: Abrir Meus Diagnósticos
+
+Mobile->>DiagnosticController: GET /api/diagnostics/history
+
+DiagnosticController->>DiagnosticRepository: findByUser(user_id)
+
+DiagnosticRepository->>PostgreSQL: SELECT diagnósticos
+
+PostgreSQL-->>DiagnosticRepository: Lista de diagnósticos
+
+DiagnosticRepository-->>Mobile: Histórico
+
+
+%% ============================
+%% EXCLUSÃO
+%% ============================
+
+Usuario->>Mobile: Solicita exclusão
+
+Mobile->>DiagnosticController: DELETE /api/diagnostics/{id}
+
+DiagnosticController->>DiagnosticRepository: delete(id)
+
+DiagnosticRepository->>PostgreSQL: DELETE registro
+
+PostgreSQL-->>DiagnosticRepository: Confirma exclusão
+
+DiagnosticRepository-->>Mobile: Sucesso
+
+```
 
 > **Segurança:** a chamada à API de IA é feita **sempre pelo servidor backend**, nunca diretamente pelo cliente mobile, protegendo a chave de API e permitindo controle centralizado de uso.
+
+
+
 
 ### Sistemas Externos
 
