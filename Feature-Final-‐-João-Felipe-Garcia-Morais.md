@@ -66,8 +66,8 @@
 <h2>Integração Contínua</h2>
 <p>O pipeline em <code>.github/workflows/ci.yml</code> roda a cada push em branches <code>feature/**</code> e validou o PR antes do merge:</p>
 <ul>
-<li>✅ <strong>Backend Test Suite (Pytest)</strong> — inclui os novos testes de entidade, casos de uso e repositórios de comentários (16 testes).</li>
-<li>✅ <strong>Frontend Typecheck (TypeScript)</strong> — <code>npx tsc --noEmit</code> sem erros com os novos arquivos do mobile.</li>
+<li> <strong>Backend Test Suite (Pytest)</strong> — inclui os novos testes de entidade, casos de uso e repositórios de comentários (16 testes).</li>
+<li> <strong>Frontend Typecheck (TypeScript)</strong> — <code>npx tsc --noEmit</code> sem erros com os novos arquivos do mobile.</li>
 </ul>
 <h2>Como rodar o projeto localmente</h2>
 <h3>1. Backend</h3>
