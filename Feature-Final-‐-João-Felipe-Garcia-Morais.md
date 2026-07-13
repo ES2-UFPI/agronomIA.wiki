@@ -10,7 +10,10 @@
 | --- | --- | --- | --- | --- |
 | 1 | Entidade `Comment` + contrato `CommentRepository` (TDD) | Backend — domínio | [#81](https://github.com/ES2-UFPI/IAgroplant/issues/81) | `6a4488d` (test), `b3dd263` (feat) |
 | 2 | `CreateCommentUseCase` e `ListCommentsUseCase` (TDD) | Backend — aplicação | [#82](https://github.com/ES2-UFPI/IAgroplant/issues/82) | `0e16abe` (test), `2c6e127` (feat) |
-| 3 | Repositórios Postgres (in-memory) e Supabase (TDD) | Backend — infraestrutura |
+| 3 | Repositórios Postgres (in-memory) e Supabase (TDD) | Backend — infraestrutura | [#83](https://github.com/ES2-UFPI/IAgroplant/issues/83) | `9a3f79d` (test), `104299f` (feat) |
+| 4 | Endpoints `GET/POST /api/posts/<id>/comments` | Backend — apresentação | [#84](https://github.com/ES2-UFPI/IAgroplant/issues/84) | `2852283` |
+| 5 | Entidade, use cases e repositórios no mobile | Mobile — domínio/aplicação | [#85](https://github.com/ES2-UFPI/IAgroplant/issues/85) | `38aa120` |
+| 6 | UI de comentários (modal no feed) | Mobile — apresentação | [#86](https://github.com/ES2-UFPI/IAgroplant/issues/86) | `ca6373a` |
 
 
 <blockquote>
