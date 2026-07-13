@@ -14,7 +14,6 @@
 4 | Endpoints GET/POST /api/posts/<id>/comments | Backend — apresentação | #84 | 2852283
 5 | Entidade, use cases e repositórios no mobile | Mobile — domínio/aplicação | #85 | 38aa120
 6 | UI de comentários (modal no feed) | Mobile — apresentação | #86 | ca6373a
-7 | Bugfix: contagem real de comentários no feed (TDD) | Backend | #87 | af6f25d (test), c878b0f (feat)
 
 
 <blockquote>
@@ -64,8 +63,6 @@
 <li><code>mobile/presentation/feed/components/CommentsModal.tsx</code> — bottom-sheet com lista de comentários (avatar de iniciais, nome, papel, tempo), estado vazio ("Seja o primeiro a comentar"), campo de texto e botão enviar.</li>
 <li>Integração: o botão 💬 do <code>PostCard</code> abre o modal (<code>onCommentPress</code>), e <code>incrementCommentCount</code> no <code>useFeed</code> atualiza o contador do post na hora em que um comentário é publicado.</li>
 </ul>
-<h3>7. Bugfix — contagem real de comentários (#87)</h3>
-<p>Durante os testes manuais, o ícone 💬 exibia o valor estático <code>comments_count</code> gravado no post, divergindo dos comentários realmente existentes. Seguindo TDD (teste <code>af6f25d</code> antes, correção <code>c878b0f</code> depois), o <code>GET /api/posts</code> passou a calcular a contagem via <code>count_by_post()</code> do repositório de comentários. No mesmo commit, as exceções silenciadas nos repositórios Supabase passaram a ser logadas, facilitando o diagnóstico de falhas transitórias (ex.: projeto Supabase gratuito "acordando" após pausa por inatividade).</p>
 <h2>Integração Contínua</h2>
 <p>O pipeline em <code>.github/workflows/ci.yml</code> roda a cada push em branches <code>feature/**</code> e validou o PR antes do merge:</p>
 <ul>
@@ -91,7 +88,6 @@ npm install
 <li>No feed, toque no ícone <strong>💬</strong> de qualquer postagem → abre o modal de comentários com os comentários existentes (ou o estado vazio).</li>
 <li>Escreva um comentário e toque em <strong>Enviar</strong> → o comentário aparece na lista com seu nome/papel e o contador do post é incrementado imediatamente.</li>
 <li>Feche o modal, saia da conta e entre com <strong>outra</strong> conta → abra o mesmo post: o comentário continua lá, atribuído à conta que o criou.</li>
-<li>Verifique que o número exibido no ícone 💬 corresponde à quantidade real de comentários do post.</li>
 </ol>
 <h2>Vídeo de demonstração</h2>
 <p>[link do vídeo aqui]</p></body></html><!--EndFragment-->
@@ -120,7 +116,6 @@ O desenvolvimento seguiu TDD (testes escritos e commitados **antes** da implemen
 | 4 | Endpoints `GET/POST /api/posts/<id>/comments` | Backend — apresentação | [[#84](https://github.com/ES2-UFPI/IAgroplant/issues/84)](https://github.com/ES2-UFPI/IAgroplant/issues/84) | `2852283` |
 | 5 | Entidade, use cases e repositórios no mobile | Mobile — domínio/aplicação | [[#85](https://github.com/ES2-UFPI/IAgroplant/issues/85)](https://github.com/ES2-UFPI/IAgroplant/issues/85) | `38aa120` |
 | 6 | UI de comentários (modal no feed) | Mobile — apresentação | [[#86](https://github.com/ES2-UFPI/IAgroplant/issues/86)](https://github.com/ES2-UFPI/IAgroplant/issues/86) | `ca6373a` |
-| 7 | Bugfix: contagem real de comentários no feed (TDD) | Backend | [[#87](https://github.com/ES2-UFPI/IAgroplant/issues/87)](https://github.com/ES2-UFPI/IAgroplant/issues/87) | `af6f25d` (test), `c878b0f` (feat) |
 
 > **Nota sobre rastreabilidade:** as issues foram planejadas com os codinomes C1–C6 antes de serem criadas no GitHub. Os quatro primeiros commits (`6a4488d`, `b3dd263`, `0e16abe`, `2c6e127`) referenciam os codinomes literais `#C1` e `#C2`, que correspondem respectivamente às issues [[#81](https://github.com/ES2-UFPI/IAgroplant/issues/81)](https://github.com/ES2-UFPI/IAgroplant/issues/81) e [[#82](https://github.com/ES2-UFPI/IAgroplant/issues/82)](https://github.com/ES2-UFPI/IAgroplant/issues/82); os demais commits já referenciam os números definitivos.
 
@@ -177,10 +172,6 @@ Commit `ca6373a`:
 - `mobile/presentation/feed/components/CommentsModal.tsx` — bottom-sheet com lista de comentários (avatar de iniciais, nome, papel, tempo), estado vazio ("Seja o primeiro a comentar"), campo de texto e botão enviar.
 - Integração: o botão 💬 do `PostCard` abre o modal (`onCommentPress`), e `incrementCommentCount` no `useFeed` atualiza o contador do post na hora em que um comentário é publicado.
 
-### 7. Bugfix — contagem real de comentários (#87)
-
-Durante os testes manuais, o ícone 💬 exibia o valor estático `comments_count` gravado no post, divergindo dos comentários realmente existentes. Seguindo TDD (teste `af6f25d` antes, correção `c878b0f` depois), o `GET /api/posts` passou a calcular a contagem via `count_by_post()` do repositório de comentários. No mesmo commit, as exceções silenciadas nos repositórios Supabase passaram a ser logadas, facilitando o diagnóstico de falhas transitórias (ex.: projeto Supabase gratuito "acordando" após pausa por inatividade).
-
 ## Integração Contínua
 
 O pipeline em `.github/workflows/ci.yml` roda a cada push em branches `feature/**` e validou o PR antes do merge:
@@ -218,7 +209,6 @@ Escaneie o QR code com o Expo Go, com o celular na mesma rede Wi-Fi.
 2. No feed, toque no ícone **💬** de qualquer postagem → abre o modal de comentários com os comentários existentes (ou o estado vazio).
 3. Escreva um comentário e toque em **Enviar** → o comentário aparece na lista com seu nome/papel e o contador do post é incrementado imediatamente.
 4. Feche o modal, saia da conta e entre com **outra** conta → abra o mesmo post: o comentário continua lá, atribuído à conta que o criou.
-5. Verifique que o número exibido no ícone 💬 corresponde à quantidade real de comentários do post.
 
 ## Vídeo de demonstração
 
