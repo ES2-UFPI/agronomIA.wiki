@@ -17,7 +17,7 @@
 
 
 <blockquote>
-<p><strong>Nota sobre rastreabilidade:</strong> as issues foram planejadas com os codinomes C1–C6 antes de serem criadas no GitHub. Os quatro primeiros commits (<code>6a4488d</code>, <code>b3dd263</code>, <code>0e16abe</code>, <code>2c6e127</code>) referenciam os codinomes literais <code>#C1</code> e <code>#C2</code>, que correspondem respectivamente às issues <a href="https://github.com/ES2-UFPI/IAgroplant/issues/81">#81</a> e <a href="https://github.com/ES2-UFPI/IAgroplant/issues/82">#82</a>; os demais commits já referenciam os números definitivos.</p>
+<p><strong>Nota:</strong> as issues foram planejadas com os codinomes C1–C6 antes de serem criadas no GitHub. Os quatro primeiros commits (<code>6a4488d</code>, <code>b3dd263</code>, <code>0e16abe</code>, <code>2c6e127</code>) referenciam os codinomes literais <code>#C1</code> e <code>#C2</code>, que correspondem respectivamente às issues <a href="https://github.com/ES2-UFPI/IAgroplant/issues/81">#81</a> e <a href="https://github.com/ES2-UFPI/IAgroplant/issues/82">#82</a>; os demais commits já referenciam os números definitivos.</p>
 </blockquote>
 <p>Todas as etapas foram integradas à <code>dev</code> através do <a href="https://github.com/ES2-UFPI/IAgroplant/pull/NN">PR #NN</a>. &lt;!-- substituir NN pelo número do PR --&gt;</p>
 <h2>Detalhamento por etapa</h2>
