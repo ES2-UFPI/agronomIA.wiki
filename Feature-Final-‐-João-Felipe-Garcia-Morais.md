@@ -81,11 +81,3 @@ npm install
 <p><strong>⚠️ Endereço do backend:</strong> ajuste a constante <code>API_URL</code> em <code>mobile/infrastructure/api/api.ts</code> para o IP da sua máquina na rede local (descubra com <code>ipconfig</code>/<code>ifconfig</code>). Depois:</p>
 <pre><code>npx expo start -c
 </code></pre>
-<p>Escaneie o QR code com o Expo Go, com o celular na mesma rede Wi-Fi.</p>
-<h2>Como testar manualmente</h2>
-<ol>
-<li>Faça login com qualquer conta de demonstração (ex.: <code>joao.agro@exemplo.com</code> / <code>password123</code>).</li>
-<li>No feed, toque no ícone <strong>💬</strong> de qualquer postagem → abre o modal de comentários com os comentários existentes (ou o estado vazio).</li>
-<li>Escreva um comentário e toque em <strong>Enviar</strong> → o comentário aparece na lista com seu nome/papel e o contador do post é incrementado imediatamente.</li>
-<li>Feche o modal, saia da conta e entre com <strong>outra</strong> conta → abra o mesmo post: o comentário continua lá, atribuído à conta que o criou.</li>
-</ol>
