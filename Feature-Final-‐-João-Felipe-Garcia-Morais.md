@@ -89,5 +89,3 @@ npm install
 <li>Escreva um comentário e toque em <strong>Enviar</strong> → o comentário aparece na lista com seu nome/papel e o contador do post é incrementado imediatamente.</li>
 <li>Feche o modal, saia da conta e entre com <strong>outra</strong> conta → abra o mesmo post: o comentário continua lá, atribuído à conta que o criou.</li>
 </ol>
-<h2>Vídeo de demonstração</h2>
-<p>[link do vídeo aqui]</p></body>
