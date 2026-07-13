@@ -19,7 +19,7 @@
 <blockquote>
 <p><strong>Nota:</strong> as issues foram planejadas com os codinomes C1–C6 antes de serem criadas no GitHub. Os quatro primeiros commits (<code>6a4488d</code>, <code>b3dd263</code>, <code>0e16abe</code>, <code>2c6e127</code>) referenciam os codinomes literais <code>#C1</code> e <code>#C2</code>, que correspondem respectivamente às issues <a href="https://github.com/ES2-UFPI/IAgroplant/issues/81">#81</a> e <a href="https://github.com/ES2-UFPI/IAgroplant/issues/82">#82</a>; os demais commits já referenciam os números definitivos.</p>
 </blockquote>
-<p>Todas as etapas foram integradas à <code>dev</code> através do <a href="https://github.com/ES2-UFPI/IAgroplant/pull/NN">PR #NN</a>. &lt;!-- substituir NN pelo número do PR --&gt;</p>
+<p>Todas as etapas foram integradas à <code>dev</code> através do <a href="https://github.com/ES2-UFPI/IAgroplant/pull/NN">PR #NN</a>.</p>
 <h2>Detalhamento por etapa</h2>
 <h3>1. Domínio backend — entidade e contrato (#81)</h3>
 <p>Seguindo TDD, primeiro foram escritos os testes da entidade em <code>tests/unit/test_comments_entities.py</code> (commit <code>6a4488d</code>), verificados em estado vermelho, e só então implementados (commit <code>b3dd263</code>):</p>
