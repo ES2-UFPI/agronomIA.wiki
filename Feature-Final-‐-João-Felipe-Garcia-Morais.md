@@ -78,6 +78,6 @@ python manage.py runserver 0.0.0.0:8000
 <pre><code>cd IAgroplant-project/IAgroplant-Mobile
 npm install
 </code></pre>
-<p><strong>⚠️ Endereço do backend:</strong> ajuste a constante <code>API_URL</code> em <code>mobile/infrastructure/api/api.ts</code> para o IP da sua máquina na rede local (descubra com <code>ipconfig</code>/<code>ifconfig</code>). Depois:</p>
+<p><strong> Endereço do backend:</strong> ajuste a constante <code>API_URL</code> em <code>mobile/infrastructure/api/api.ts</code> para o IP da sua máquina na rede local (descubra com <code>ipconfig</code>/<code>ifconfig</code>). Depois:</p>
 <pre><code>npx expo start -c
 </code></pre>
