@@ -81,5 +81,4 @@ npm install
 <p><strong> Endereço do backend:</strong> ajuste a constante <code>API_URL</code> em <code>mobile/infrastructure/api/api.ts</code> para o IP da sua máquina na rede local (descubra com <code>ipconfig</code>/<code>ifconfig</code>). Depois:</p>
 <pre><code>npx expo start -c
 </code></pre>
-<h2>Vídeo:</h2>
-<p><a href="https://drive.google.com/file/d/SEU_ID/view?usp=drive_link">Assista ao vídeo de demonstração</a></p>
+<h2><p><a href="https://drive.google.com/file/d/SEU_ID/view?usp=drive_link">Link do vídeo</a></p></h2>
