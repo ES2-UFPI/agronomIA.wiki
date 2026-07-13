@@ -1,7 +1,6 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Funcionalidade: Comentários em Postagens</h1>
-<p><strong>Exame Final — Engenharia de Software II</strong></p>
 <p><strong>Disciplina:</strong> Engenharia de Software II — Prof. Guilherme Amaral Avelino</p>
 <h2>Contexto e justificativa</h2>
 <p>O feed é o coração social do IAgroplant, mas até então a interação com postagens se limitava a curtidas: o card de post exibia um contador de comentários (💬) puramente estático, o domínio <code>comments</code> do backend existia apenas como pasta vazia (<code>domains/comments/.gitkeep</code>) e não havia nenhuma forma de um usuário responder a um diagnóstico, tirar dúvidas sobre uma vaga ou discutir uma técnica de manejo. A funcionalidade foi escolhida por ser central ao propósito do app (troca de conhecimento entre agrônomos, produtores, técnicos e estudantes), por constar do Product Backlog do módulo Feed e por não ter sido previamente iniciada por nenhum membro da equipe — sem sobreposição com os trabalhos em andamento de filtragem por tags (#64–#69) e busca de especialistas (#73–#77).</p>
