@@ -1,6 +1,6 @@
 # Funcionalidade: Direcionamento Inicial para Novos Usuários
 
-## Contexto e justificativa
+## Contexto Geral
 
 Item principal da issue [#89](../../issues/89): implementar uma tela de
 direcionamento inicial que indique por onde o usuário deve começar no
