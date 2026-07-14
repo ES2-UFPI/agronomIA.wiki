@@ -178,3 +178,7 @@ Isso garante que a funcionalidade de direcionamento inicial foi integrada sem qu
 6. Fazer login novamente com o mesmo usuário.
 7. Confirmar que a tela de direcionamento não aparece novamente e o usuário
    vai direto para a Home.
+
+## Vídeo de demonstração
+
+[]
