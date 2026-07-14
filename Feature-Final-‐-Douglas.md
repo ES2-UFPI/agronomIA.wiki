@@ -1,11 +1,5 @@
 # Funcionalidade: Direcionamento Inicial para Novos Usuários
 
-**Exame Final — Engenharia de Software II**
-
-**Aluno:** Douglas
-
-**Disciplina:** Engenharia de Software II — Prof. Guilherme Amaral Avelino
-
 ## Contexto e justificativa
 
 Item principal da issue [#89](../../issues/89): implementar uma tela de
