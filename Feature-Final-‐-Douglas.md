@@ -16,6 +16,8 @@ personalizando a experiência conforme o perfil do usuário e registrando no
 backend quando o direcionamento já foi concluído, para que a tela não apareça
 novamente em acessos futuros.
 
+História de usuário do backlog, é a história #5 do Daniel(iniciante) Como iniciante, quero uma tela de direcionamento inicial que me indique por onde começar
+
 ## Metodologia de desenvolvimento
 
 O desenvolvimento seguiu a ordem definida para a issue principal, com foco em
