@@ -9,7 +9,8 @@ IAgroplant.
 Antes dessa implementação, o usuário autenticado era levado diretamente para
 a Home, sem nenhuma orientação inicial sobre quais recursos usar primeiro.
 Isso criava uma barreira especialmente para novos usuários, já que o app
-possui fluxos diferentes para Estudante, Produtor e Agrônomo/Técnico.
+possui fluxos diferentes para Estudante, Produtor e Agrônomo/Técnico. O
+que podia até levar o usuário desistir de usar a aplicação.
 
 A funcionalidade foi escolhida para melhorar o primeiro acesso ao sistema,
 personalizando a experiência conforme o perfil do usuário e registrando no
