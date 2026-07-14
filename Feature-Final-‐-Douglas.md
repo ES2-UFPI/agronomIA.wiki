@@ -34,6 +34,20 @@ endpoints e frontend.
 
 Todas as etapas fazem parte da issue principal [#89](../../issues/89).
 
+## Pull Request
+
+Branch enviada para o repositório remoto:
+
+`Douglas#89`
+
+O Pull Request deve conter:
+
+Closes #89
+Closes #90
+Closes #91
+Closes #92
+Closes #93
+
 ## Detalhamento por etapa
 
 ### 1. Testes unitários — TDD (#90)
