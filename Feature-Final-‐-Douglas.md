@@ -34,7 +34,7 @@ endpoints e frontend.
 
 Todas as etapas fazem parte da issue principal [#89](../../issues/89).
 
-## Pull Request
+## Pull Request Principal
 
 Branch enviada para o repositório remoto:
 
