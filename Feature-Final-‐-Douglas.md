@@ -129,17 +129,22 @@ Fluxo implementado:
 5. Ao finalizar, o app chama `PATCH /api/users/me/onboarding`.
 6. O usuário é redirecionado para a Home.
 
-## Integração Contínua e validações
+## Integração Contínua (CI)
 
-A implementação foi validada localmente antes do push da branch.
+O projeto possui um workflow de GitHub Actions configurado em `.github/workflows/ci.yml`, executado automaticamente a cada `push` e Pull Request nas branches principais do projeto.
 
-Checks executados:
-- ✅ Backend: `python -m pytest tests/unit`
-- ✅ Resultado: `107 passed`
-- ✅ Frontend: `node_modules/.bin/tsc.cmd --noEmit`
+O pipeline contempla validações para backend e frontend:
 
-A suíte unitária completa do backend passou, incluindo os novos testes do
-direcionamento inicial. O typecheck do app mobile também foi aprovado.
+- `backend-tests`: instala as dependências Python e executa a suíte de testes unitários com `pytest`.
+- `frontend-checks`: instala as dependências Node.js e executa a verificação de tipos com `tsc --noEmit`.
+
+No desenvolvimento desta funcionalidade, os mesmos checks foram executados localmente antes do push da branch `Douglas#89`:
+
+- Backend: `python -m pytest tests/unit`
+- Resultado: `107 passed`
+- Frontend: `node_modules/.bin/tsc.cmd --noEmit`
+
+Isso garante que a funcionalidade de direcionamento inicial foi integrada sem quebrar os testes existentes e sem erros de tipagem no app mobile.
 
 ## Como testar manualmente
 
